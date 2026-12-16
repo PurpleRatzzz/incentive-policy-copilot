@@ -1,0 +1,18 @@
+{
+  "note": "Template for a BLIND gold set. Whoever fills this in should read only data/policy.md and data/advertisers.json, and should not look at config/rules.json, copilot/ or eval/questions.json first. Copy to eval/questions_blind.json, add questions, then run: python eval/run_eval.py --questions eval/questions_blind.json",
+  "questions": [
+    {
+      "id": "B01",
+      "lang": "en",
+      "category": "eligibility | amount | timing | edge_case | out_of_scope",
+      "advertiser_id": "ADV-001",
+      "should_refuse": false,
+      "question": "Write the question the way a real advertiser would type it.",
+      "intent": ["eligibility"],
+      "expect": {"status": "credit_issued", "credit_amount": 55.40},
+      "gold_answer": "Your own answer, worked out from the policy text by hand.",
+      "must_cite": ["C12"],
+      "allowed_cite": ["C12", "C24"]
+    }
+  ]
+}

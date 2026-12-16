@@ -51,6 +51,8 @@ def score(gold: dict, out: dict) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["auto", "llm", "offline"], default="auto")
+    parser.add_argument("--questions", default=str(ROOT / "eval" / "questions.json"),
+                        help="gold set to run, e.g. a blind set written by someone who has not seen the rules")
     args = parser.parse_args()
     use_llm = llm.llm_available() if args.mode == "auto" else args.mode == "llm"
     if use_llm and not llm.llm_available():
@@ -58,7 +60,9 @@ def main() -> int:
         return 2
     mode = "llm" if use_llm else "offline"
 
-    gold_set = json.loads((ROOT / "eval" / "questions.json").read_text(encoding="utf-8"))["questions"]
+    gold_path = Path(args.questions)
+    gold_set = json.loads(gold_path.read_text(encoding="utf-8"))["questions"]
+    name = mode if gold_path.stem == "questions" else f"{gold_path.stem}_{mode}"
     rows = []
     for gold in gold_set:
         out = answer_question(gold["question"], gold["advertiser_id"], use_llm=use_llm)
@@ -77,7 +81,7 @@ def main() -> int:
 
     tick = lambda ok: "pass" if ok else "FAIL"  # noqa: E731
     lines = [
-        f"# Eval results ({mode} mode)",
+        f"# Eval results ({mode} mode, {gold_path.name})",
         "",
         f"- Model: `{llm.MODEL}`" if use_llm else "- No LLM: keyword classifier and template wording",
         f"- **Answer correct: {total['answer']}/{n}**",
@@ -102,8 +106,8 @@ def main() -> int:
         by_cat.setdefault(r["gold"]["category"], []).append(r["score"]["answer"])
     lines += ["", "| Category | Answer correct |", "|---|---|"] + [f"| {c} | {sum(v)}/{len(v)} |" for c, v in by_cat.items()]
 
-    (ROOT / "eval" / f"results_{mode}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (ROOT / "eval" / f"results_{mode}.json").write_text(json.dumps(
+    (ROOT / "eval" / f"results_{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "eval" / f"results_{name}.json").write_text(json.dumps(
         [{"id": r["gold"]["id"], "intent": r["out"]["intent"], "refused": r["out"]["refused"], "citations": r["out"]["citations"],
           "wording": r["out"]["wording"], "notes": r["out"]["notes"], "text": r["out"]["text"], **r["score"]} for r in rows],
         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

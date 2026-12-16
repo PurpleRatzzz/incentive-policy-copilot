@@ -1,4 +1,4 @@
-# Eval results (offline mode)
+# Eval results (offline mode, questions.json)
 
 - No LLM: keyword classifier and template wording
 - **Answer correct: 30/30**
