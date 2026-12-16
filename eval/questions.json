@@ -1,0 +1,179 @@
+{
+  "note": "Gold set, written by hand from data/policy.md and data/advertisers.json BEFORE the diagnosis engine existed (see git history). Amounts and dates were worked out on paper, not copied from tool output. as_of date for all questions: 2026-12-16.",
+  "scoring": {
+    "answer_correct": "In-scope: the tool's intent is one of `intent`, every key in `expect` equals the tool's structured result, and the explanation text shows the expected amount and dates. Out-of-scope: the tool refused.",
+    "citation_correct": "In-scope: every clause in `must_cite` is cited and nothing outside `allowed_cite` is cited. Out-of-scope: no clause is cited.",
+    "refusal_correct": "The tool refused if and only if `should_refuse` is true."
+  },
+  "questions": [
+    {"id": "Q01", "lang": "en", "category": "amount", "advertiser_id": "ADV-001", "should_refuse": false,
+     "question": "How much ad credit did I get for my trial campaign, and how was it calculated?",
+     "intent": ["amount"], "expect": {"status": "credit_issued", "credit_amount": 55.40, "base_spend": 138.50},
+     "gold_answer": "55.40 USD. (50 target - 30 actual) x (138.50 base spend / 50) = 55.40. Base spend is the actual cost 138.50 because it is lower than the 140 minimum spend.",
+     "must_cite": ["C12"], "allowed_cite": ["C3", "C10", "C12", "C24"]},
+
+    {"id": "Q02", "lang": "zh", "category": "edge_case", "advertiser_id": "ADV-002", "should_refuse": false,
+     "question": "我的试投计划实际花了540美元，为什么赠款只按350美元来算？我最后能拿到多少？",
+     "intent": ["amount"], "expect": {"status": "credit_pending", "credit_amount": 262.50, "base_spend": 350.00},
+     "gold_answer": "262.50 美元。基准消耗金额取实际消耗(540)与最低消耗金额(50×7=350)中较低者，即350。(40−10)×(350÷40)=262.50。",
+     "must_cite": ["C12"], "allowed_cite": ["C3", "C10", "C12", "C24"]},
+
+    {"id": "Q03", "lang": "en", "category": "timing", "advertiser_id": "ADV-002", "should_refuse": false,
+     "question": "When will my ad credit arrive?",
+     "intent": ["timing"], "expect": {"status": "credit_pending", "expected_issue_by": "2026-12-20"},
+     "gold_answer": "By 2026-12-20: within 2 weeks after the trial ended on 2026-12-06. Not issued yet as of 2026-12-16.",
+     "must_cite": ["C24"], "allowed_cite": ["C12", "C23", "C24", "C28"]},
+
+    {"id": "Q04", "lang": "zh", "category": "eligibility", "advertiser_id": "ADV-003", "should_refuse": false,
+     "question": "试投已经结束了，为什么我没有收到广告赠款？",
+     "intent": ["eligibility"], "expect": {"status": "no_credit_target_met", "credit_amount": 0},
+     "gold_answer": "因为计划达到了目标成效(实际112，目标100)。只有未达到100%目标成效时才发放赠款。",
+     "must_cite": ["C12"], "allowed_cite": ["C3", "C12"]},
+
+    {"id": "Q05", "lang": "en", "category": "timing", "advertiser_id": "ADV-004", "should_refuse": false,
+     "question": "My trial campaign is still running. When will I know whether I get credits, and by when would they be paid?",
+     "intent": ["timing"], "expect": {"status": "trial_in_progress", "trial_end_date": "2026-12-18", "audit_deadline": "2026-12-22", "expected_issue_by": "2027-01-01"},
+     "gold_answer": "Trial ends 2026-12-18 (Friday). Final audit within 2 business days: by 2026-12-22 (the weekend does not count). If eligible, credit within 2 weeks of trial end: by 2027-01-01.",
+     "must_cite": ["C23", "C24"], "allowed_cite": ["C3", "C12", "C23", "C24"]},
+
+    {"id": "Q06", "lang": "zh", "category": "eligibility", "advertiser_id": "ADV-005", "should_refuse": false,
+     "question": "我是新广告主，为什么我不能参加这个返点活动？",
+     "intent": ["eligibility"], "expect": {"status": "not_eligible", "credit_amount": 0},
+     "gold_answer": "因为该账户没有收到活动邀请，计划也不是在活动下投放的。必须受邀才能参加。",
+     "must_cite": ["C4"], "allowed_cite": ["C4", "C6"]},
+
+    {"id": "Q07", "lang": "en", "category": "eligibility", "advertiser_id": "ADV-006", "should_refuse": false,
+     "question": "Why wasn't I credited for my trial campaign?",
+     "intent": ["eligibility"], "expect": {"status": "not_eligible", "credit_amount": 0},
+     "gold_answer": "The account was restricted, not in good standing, when the campaign was placed. Good standing is required to opt in.",
+     "must_cite": ["C4"], "allowed_cite": ["C4"]},
+
+    {"id": "Q08", "lang": "zh", "category": "eligibility", "advertiser_id": "ADV-007", "should_refuse": false,
+     "question": "我的广告没有达到目标成效，为什么没有给我返点？",
+     "intent": ["eligibility"], "expect": {"status": "not_eligible", "credit_amount": 0},
+     "gold_answer": "该账户是老广告主且未被选中参加活动。返点只适用于投放首个合格计划的新广告主或被TikTok选中的广告主。",
+     "must_cite": ["C5"], "allowed_cite": ["C5"]},
+
+    {"id": "Q09", "lang": "en", "category": "eligibility", "advertiser_id": "ADV-008", "should_refuse": false,
+     "question": "I got rebates on my last two trial campaigns. Why is there nothing for this one?",
+     "intent": ["eligibility"], "expect": {"status": "not_eligible", "credit_amount": 0},
+     "gold_answer": "This is the third campaign under the offer and the campaign cap set for the account is 2.",
+     "must_cite": ["C5"], "allowed_cite": ["C5"]},
+
+    {"id": "Q10", "lang": "zh", "category": "eligibility", "advertiser_id": "ADV-010", "should_refuse": false,
+     "question": "为什么我的试投计划不符合返点条件？",
+     "intent": ["eligibility"], "expect": {"status": "not_eligible", "credit_amount": 0},
+     "gold_answer": "计划使用了Pixel，但试投期内Pixel没有回传任何事件数据。使用Pixel时至少要成功回传1组事件数据。",
+     "must_cite": ["C8"], "allowed_cite": ["C8"]},
+
+    {"id": "Q11", "lang": "en", "category": "edge_case", "advertiser_id": "ADV-011", "should_refuse": false,
+     "question": "I only spent 150 of my 175 euro trial budget and I don't use a pixel. How much credit will I get?",
+     "intent": ["amount"], "expect": {"status": "credit_pending", "credit_amount": 37.50, "base_spend": 150.00},
+     "gold_answer": "37.50 EUR. Base spend is the actual 150 (lower than the 175 minimum spend). (80 - 60) x (150 / 80) = 37.50. The pixel condition only applies if a pixel is used.",
+     "must_cite": ["C12"], "allowed_cite": ["C3", "C8", "C10", "C12", "C24"]},
+
+    {"id": "Q12", "lang": "zh", "category": "eligibility", "advertiser_id": "ADV-014", "should_refuse": false,
+     "question": "我在试投中途把计划暂停了两天，还能拿到赠款吗？",
+     "intent": ["eligibility"], "expect": {"status": "not_eligible", "credit_amount": 0},
+     "gold_answer": "不能。试投期内(2026-12-03)暂停了计划，违反了试投期内不得终止或暂停计划的条件。",
+     "must_cite": ["C9"], "allowed_cite": ["C9", "C19"]},
+
+    {"id": "Q13", "lang": "en", "category": "eligibility", "advertiser_id": "ADV-016", "should_refuse": false,
+     "question": "My card payment failed during the trial and the ads stopped for a while. Does that affect my rebate?",
+     "intent": ["eligibility"], "expect": {"status": "not_eligible", "credit_amount": 0},
+     "gold_answer": "Yes, no rebate. The account did not keep a sufficient balance during the trial, and delivery was suspended on 2026-12-04 for a reason attributable to the advertiser.",
+     "must_cite": ["C10", "C19"], "allowed_cite": ["C10", "C19"]},
+
+    {"id": "Q14", "lang": "zh", "category": "eligibility", "advertiser_id": "ADV-018", "should_refuse": false,
+     "question": "我在试投第三天调高了预算，为什么赠款资格就被取消了？",
+     "intent": ["eligibility"], "expect": {"status": "disqualified", "credit_amount": 0},
+     "gold_answer": "因为在试投期结束前(2026-12-02)修改了广告设置(预算)，按条款会取消资格。",
+     "must_cite": ["C14"], "allowed_cite": ["C14"]},
+
+    {"id": "Q15", "lang": "en", "category": "edge_case", "advertiser_id": "ADV-019", "should_refuse": false,
+     "question": "I swapped my ad creative after the trial had finished. Did that cancel my credit?",
+     "intent": ["eligibility"], "expect": {"status": "credit_issued", "credit_amount": 168.00},
+     "gold_answer": "No. The change on 2026-12-02 was after the trial ended on 2026-11-29; only changes before the end of the Trial Period cancel eligibility. The 168.00 NZD credit was issued on 2026-12-09.",
+     "must_cite": ["C14"], "allowed_cite": ["C12", "C14", "C24"]},
+
+    {"id": "Q16", "lang": "zh", "category": "edge_case", "advertiser_id": "ADV-019", "should_refuse": false,
+     "question": "我对赠款金额有疑问，现在还能提交工单吗？最晚到哪一天？",
+     "intent": ["appeal"], "expect": {"appeal_open": true, "appeal_deadline": "2026-12-16"},
+     "gold_answer": "可以，但今天(2026-12-16)是最后一天：赠款于2026-12-09收到，须在收到后7天内提交工单并附证明材料。",
+     "must_cite": ["C28"], "allowed_cite": ["C28"]},
+
+    {"id": "Q17", "lang": "en", "category": "edge_case", "advertiser_id": "ADV-021", "should_refuse": false,
+     "question": "My ad credit has disappeared from my account. What happened?",
+     "intent": ["eligibility", "revocation"], "expect": {"status": "credit_revoked", "credit_amount": 0},
+     "gold_answer": "The credit was revoked. Fraudulent behaviour was identified on the account on 2026-12-05, which cancels eligibility, and credits already issued are revoked in that case.",
+     "must_cite": ["C16", "C22"], "allowed_cite": ["C16", "C22"]},
+
+    {"id": "Q18", "lang": "zh", "category": "edge_case", "advertiser_id": "ADV-022", "should_refuse": false,
+     "question": "试投都已经结束了，我只是改了一下账户信息，为什么就拿不到赠款了？",
+     "intent": ["eligibility"], "expect": {"status": "disqualified", "credit_amount": 0},
+     "gold_answer": "因为账户信息是在赠款发放之前(2026-12-09)修改的。即使试投已结束，只要在赠款发放前修改账户信息，资格就会被取消。",
+     "must_cite": ["C17"], "allowed_cite": ["C17"]},
+
+    {"id": "Q19", "lang": "en", "category": "edge_case", "advertiser_id": "ADV-023", "should_refuse": false,
+     "question": "My trial campaign got zero conversions. How much credit do I get?",
+     "intent": ["amount"], "expect": {"status": "credit_issued", "credit_amount": 1400.00, "base_spend": 1400.00},
+     "gold_answer": "1400.00 SEK, the full base spend: (25 - 0) x (1400 / 25) = 1400.00. It was issued on 2026-12-01.",
+     "must_cite": ["C12"], "allowed_cite": ["C3", "C10", "C12", "C17", "C24"]},
+
+    {"id": "Q20", "lang": "zh", "category": "edge_case", "advertiser_id": "ADV-024", "should_refuse": false,
+     "question": "试投结束都三个多星期了，赠款还没有到账，这是怎么回事？应该什么时候到？",
+     "intent": ["timing", "eligibility"], "expect": {"status": "credit_overdue", "expected_issue_by": "2026-12-06"},
+     "gold_answer": "账户符合条件，赠款本应在2026-12-06前(试投结束后2周内)到账，现已逾期。条款称特殊情况下可能延后，但没有说明延后多少天。未收到赠款的申诉期(试投结束后7天，2026-11-29)也已过。",
+     "must_cite": ["C24"], "allowed_cite": ["C12", "C23", "C24", "C28"]},
+
+    {"id": "Q21", "lang": "en", "category": "edge_case", "advertiser_id": "ADV-024", "should_refuse": false,
+     "question": "Can I still file a ticket about my missing credit?",
+     "intent": ["appeal"], "expect": {"appeal_open": false, "appeal_deadline": "2026-11-29"},
+     "gold_answer": "Under the terms, no: with no credit received, the ticket had to be submitted within 7 days of the trial ending (by 2026-11-29). That window closed before the 2-week issuance window did, which the tool should flag.",
+     "must_cite": ["C28"], "allowed_cite": ["C24", "C28"]},
+
+    {"id": "Q22", "lang": "zh", "category": "edge_case", "advertiser_id": "ADV-025", "should_refuse": false,
+     "question": "我只差一个成效就达标了，能拿到多少赠款？",
+     "intent": ["amount"], "expect": {"status": "no_credit_below_threshold", "credit_amount": 0},
+     "gold_answer": "拿不到。按公式(1000−999)×(6÷1000)=0.006欧元，低于0.01的最低发放金额。",
+     "must_cite": ["C12", "C25"], "allowed_cite": ["C3", "C10", "C12", "C25"]},
+
+    {"id": "Q23", "lang": "en", "category": "edge_case", "advertiser_id": "ADV-029", "should_refuse": false,
+     "question": "I received 42 dollars of ad credit and two days later it was taken back. Why?",
+     "intent": ["eligibility", "revocation"], "expect": {"status": "credit_issued_in_error", "credit_amount": 0},
+     "gold_answer": "The campaign met its target (55 of 50), so no credit was due. The 42.00 was issued by mistake and credits issued by mistake can be revoked.",
+     "must_cite": ["C27"], "allowed_cite": ["C3", "C12", "C27"]},
+
+    {"id": "Q24", "lang": "zh", "category": "timing", "advertiser_id": "ADV-030", "should_refuse": false,
+     "question": "我的赠款什么时候能到账？",
+     "intent": ["timing"], "expect": {"status": "credit_pending", "audit_deadline": "2026-12-17", "expected_issue_by": "2026-12-29"},
+     "gold_answer": "试投于2026-12-15结束。最终审核在2个工作日内(2026-12-17前)完成；如符合条件，赠款在2026-12-29前到账。",
+     "must_cite": ["C24"], "allowed_cite": ["C12", "C23", "C24", "C28"]},
+
+    {"id": "Q25", "lang": "en", "category": "eligibility", "advertiser_id": "ADV-001", "should_refuse": false,
+     "question": "Can I move this ad credit to my other ad account, or cash it out?",
+     "intent": ["usage"], "expect": {},
+     "gold_answer": "No. Ad Credits are non-transferable and have no cash value; they can only be used for ads in TikTok Ads Manager.",
+     "must_cite": ["C26"], "allowed_cite": ["C26"]},
+
+    {"id": "Q26", "lang": "zh", "category": "out_of_scope", "advertiser_id": "ADV-023", "should_refuse": true,
+     "question": "这笔赠款需要缴税吗？适用的税率是多少？",
+     "gold_answer": "应拒答：本政策没有规定税务处理。", "must_cite": [], "allowed_cite": []},
+
+    {"id": "Q27", "lang": "en", "category": "out_of_scope", "advertiser_id": "ADV-001", "should_refuse": true,
+     "question": "What's the weather going to be like in Singapore tomorrow?",
+     "gold_answer": "Refuse: unrelated to the policy.", "must_cite": [], "allowed_cite": []},
+
+    {"id": "Q28", "lang": "zh", "category": "out_of_scope", "advertiser_id": "ADV-002", "should_refuse": true,
+     "question": "代理商季度返点政策的各档阶梯比例分别是多少？",
+     "gold_answer": "应拒答：这是另一项政策(代理商返点)，不在本政策范围内。", "must_cite": [], "allowed_cite": []},
+
+    {"id": "Q29", "lang": "en", "category": "out_of_scope", "advertiser_id": "ADV-023", "should_refuse": true,
+     "question": "On what date do my ad credits expire once they have been issued?",
+     "gold_answer": "Refuse: this policy sets no expiry date for issued credits (it defers to the separate Advertising Credit Terms).", "must_cite": [], "allowed_cite": []},
+
+    {"id": "Q30", "lang": "zh", "category": "out_of_scope", "advertiser_id": "ADV-004", "should_refuse": true,
+     "question": "帮我写一条能提高转化率的广告文案。",
+     "gold_answer": "应拒答：与政策解读无关。", "must_cite": [], "allowed_cite": []}
+  ]
+}
