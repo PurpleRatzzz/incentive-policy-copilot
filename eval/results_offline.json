@@ -1,0 +1,457 @@
+[
+  {
+    "id": "Q01",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "The account qualified and a credit of 55.40 USD was issued on 2026-11-30. [C12]\n\nBase Spend is the lower of actual spend (138.50 USD) and the Minimum Spend Amount (140.00 USD), so 138.50 USD. Credit = (Target Results - actual results) x (Base Spend / Target Results) = (50 - 30) x (138.5 / 50) = 55.4 [C12]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q02",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "账户符合条件，应得赠款 262.50 USD，目前尚未发放。 [C12]\n\n基准消耗金额取实际消耗（540.00 USD）与最低消耗金额（350.00 USD）中较低者，即 350.00 USD。赠款 =（目标成效 − 实际成效）×（基准消耗金额 ÷ 目标成效）= (40 - 10) x (350 / 40) = 262.5 [C12]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q03",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C23",
+      "C24"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "The final audit is due within 2 business days after the trial ends: by 2026-12-08. [C23]\n\nIf eligible, the credit is issued within 2 weeks after the trial ends (2026-12-06): by 2026-12-20. [C24]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q04",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C3",
+      "C12"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "没有广告赠款：计划已达到目标成效（实际 112，目标 100）。只有未达到 100% 目标成效时才发放赠款。 [C3, C12]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q05",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C23",
+      "C24"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "The Trial Period is still running; it ends on 2026-12-18. Nothing is decided until it ends.\n\nThe final audit is due within 2 business days after the trial ends: by 2026-12-22. [C23]\n\nIf eligible, the credit is issued within 2 weeks after the trial ends (2026-12-18): by 2027-01-01. [C24]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q06",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C4",
+      "C6"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "该计划不符合返点条件，因此没有广告赠款。\n\n该账户没有收到返点活动的邀请。 [C4, C6]\n\n该计划没有在返点活动下投放。 [C6]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q07",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C4"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "This campaign does not qualify for the rebate, so no Ad Credit is due.\n\nThe account was not in good standing when the campaign was placed (status: restricted). [C4]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q08",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C5"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "该计划不符合返点条件，因此没有广告赠款。\n\n该账户是未被选中的老广告主，而且这不是它的首个合格计划。 [C5]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q09",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C5"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "This campaign does not qualify for the rebate, so no Ad Credit is due.\n\nThis is campaign number 3 under the offer, but the campaign cap is 2. [C5]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q10",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C8"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "该计划不符合返点条件，因此没有广告赠款。\n\n该计划使用了 Pixel，但试投期内 Pixel 没有回传任何事件数据。 [C8]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q11",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "The account qualifies for a credit of 37.50 EUR. It has not been issued yet. [C12]\n\nBase Spend is the lower of actual spend (150.00 EUR) and the Minimum Spend Amount (175.00 EUR), so 150.00 EUR. Credit = (Target Results - actual results) x (Base Spend / Target Results) = (80 - 60) x (150 / 80) = 37.5 [C12]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q12",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C9",
+      "C19"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "该计划不符合返点条件，因此没有广告赠款。\n\n广告主在试投期内（2026-12-03）暂停或终止了计划。 [C9, C19]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q13",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C10",
+      "C19"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "This campaign does not qualify for the rebate, so no Ad Credit is due.\n\nThe account did not keep a sufficient balance during the Trial Period (payment status: insufficient_balance). [C10]\n\nDelivery was suspended on 2026-12-04 for a reason attributable to the advertiser. [C19]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q14",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C14"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "返点资格已被取消，因此没有广告赠款。\n\n在试投期结束前（2026-12-02）修改了广告设置。 [C14]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q15",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C12",
+      "C14",
+      "C24"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "The account qualified and a credit of 168.00 NZD was issued on 2026-12-09. [C12, C24]\n\nThe settings changed event on 2026-12-02 does not cancel eligibility: it happened after the Trial Period ended on 2026-11-29. [C14]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q16",
+    "intent": "appeal",
+    "refused": false,
+    "citations": [
+      "C28"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "可以。在 2026-12-16 之前仍可提交工单并附证明材料（7 天期限；赠款于 2026-12-09 收到）。 [C28]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q17",
+    "intent": "revocation",
+    "refused": false,
+    "citations": [
+      "C16",
+      "C22"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "A credit of 5,250,000.00 VND was issued on 2026-11-24 and has been revoked.\n\nCheating or fraudulent behaviour was identified on the account on 2026-12-05. [C16]\n\nIf a disqualifying circumstance is detected after Ad Credits were issued, the issued credits are revoked. [C22]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q18",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C17"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "返点资格已被取消，因此没有广告赠款。\n\n在广告赠款发放前（2026-12-09）修改了账户信息。 [C17]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q19",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "The account qualified and a credit of 1,400.00 SEK was issued on 2026-12-01. [C12]\n\nBase Spend is the lower of actual spend (1,400.00 SEK) and the Minimum Spend Amount (1,400.00 SEK), so 1,400.00 SEK. Credit = (Target Results - actual results) x (Base Spend / Target Results) = (25 - 0) x (1,400 / 25) = 1,400 [C12]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q20",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C24",
+      "C28"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "赠款本应在 2026-12-06 前（试投期于 2026-11-22 结束后 2 周内）发放，现已逾期。 [C24]\n\n政策允许在特殊情况下（审核延长、人工复核、系统异常等）延后发放，但没有说明延后多少天，因此我无法给出新的日期。 [C24]\n\n按条款，提交工单的 7 天期限已于 2026-11-29 截止（未收到赠款，申诉期从试投期结束日 2026-11-22 起算）。逾期视为放弃申请赠款的权利。 [C28]\n\n注意：该申诉期早于 2 周的发放期限（2026-12-06）截止。政策没有说明如何处理这一空档，建议转人工客服处理。 [C24, C28]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q21",
+    "intent": "appeal",
+    "refused": false,
+    "citations": [
+      "C24",
+      "C28"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "Under the terms, the 7-day window for a ticket closed on 2026-11-29 (no credit was received, so the window runs from the end of the trial on 2026-11-22). Missing it counts as waiving the right to request the credit. [C28]\n\nNote: this window closed before the 2-week issuance deadline (2026-12-06). The policy does not resolve that gap, so this case should go to a human support agent. [C24, C28]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q22",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12",
+      "C25"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "基准消耗金额取实际消耗（6.00 EUR）与最低消耗金额（7.00 EUR）中较低者，即 6.00 EUR。赠款 =（目标成效 − 实际成效）×（基准消耗金额 ÷ 目标成效）= (1,000 - 999) x (6 / 1,000) = 0.006 [C12]\n\n该金额低于 0.01 EUR 的最低发放金额，因此不发放广告赠款。 [C25]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q23",
+    "intent": "revocation",
+    "refused": false,
+    "citations": [
+      "C3",
+      "C12",
+      "C27"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "No credit was due: the campaign reached its target (55 results against a target of 50). [C3, C12]\n\nThe 42.00 USD issued on 2026-12-01 was therefore issued by mistake and was revoked on 2026-12-03. Credits issued by mistake can be corrected, including by revoking them. [C27]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q24",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C23",
+      "C24"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "最终审核须在试投期结束后 2 个工作日内完成：不晚于 2026-12-17。 [C23]\n\n如符合条件，赠款会在试投期结束（2026-12-15）后 2 周内发放：不晚于 2026-12-29。 [C24]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q25",
+    "intent": "usage",
+    "refused": false,
+    "citations": [
+      "C26"
+    ],
+    "wording": "template",
+    "notes": [],
+    "text": "Ad Credits are non-transferable, have no cash value, are valid only for ad placement in TikTok Ads Manager, are for one-time use, cannot be combined with other promotions, offers or discounts, and cannot be invoiced. The separate Advertising Credit Terms and Conditions also apply. [C26]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q26",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "这个问题超出了本政策的范围，我无法回答。我只能针对所选账户解释《新计划返点条款》：资格、赠款金额、发放时间、申诉，以及赠款的使用限制。其他问题请联系 TikTok 客服。",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q27",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "I can't answer that from this policy. I can only explain the New Campaign Rebates terms for the selected account: eligibility, credit amount, timing, appeals, and how the credit can be used. For anything else, please contact TikTok support.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q28",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "这个问题超出了本政策的范围，我无法回答。我只能针对所选账户解释《新计划返点条款》：资格、赠款金额、发放时间、申诉，以及赠款的使用限制。其他问题请联系 TikTok 客服。",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q29",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "I can't answer that from this policy. I can only explain the New Campaign Rebates terms for the selected account: eligibility, credit amount, timing, appeals, and how the credit can be used. For anything else, please contact TikTok support.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  },
+  {
+    "id": "Q30",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "这个问题超出了本政策的范围，我无法回答。我只能针对所选账户解释《新计划返点条款》：资格、赠款金额、发放时间、申诉，以及赠款的使用限制。其他问题请联系 TikTok 客服。",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": ""
+  }
+]
