@@ -209,6 +209,10 @@ def evaluate(adv: dict, as_of: date | None = None) -> dict:
         # before the issuance window (14 days) does.
         flags.append("appeal_window_closed_before_issuance_window")
 
+    if status == "credit_issued" and Decimal(str(credit["amount"])).quantize(CENT) != amount:
+        # The ledger and the formula disagree. Report both; never pick a side silently.
+        flags.append("issued_amount_differs_from_computed")
+
     return {
         "advertiser_id": adv["id"],
         "as_of": as_of.isoformat(),

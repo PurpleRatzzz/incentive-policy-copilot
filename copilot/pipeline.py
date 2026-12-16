@@ -42,6 +42,8 @@ def guard(text: str, answer: dict, lang: str) -> list[str]:
     extra_nums = _numbers(re.sub(r"C\d+", " ", text)) - ref_nums
     if extra_nums:
         problems.append(f"numbers not in the facts: {sorted(extra_nums)}")
+    if len(text) > 2 * len(reference) + 200:
+        problems.append(f"reply is {len(text)} characters for {len(reference)} characters of facts")
     return problems
 
 

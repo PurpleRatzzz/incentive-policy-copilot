@@ -100,8 +100,9 @@ def _status_points(res: dict) -> list[dict]:
                    f"该金额低于 0.01 {cur} 的最低发放金额，因此不发放广告赠款。", ["C25"])]
     amount = money(res["credit_amount"], cur)
     if s == "credit_issued":
-        return [_p(f"The account qualified and a credit of {amount} was issued on {res['issued_date']}.",
-                   f"账户符合条件，已于 {res['issued_date']} 发放 {amount} 赠款。", ["C12", "C24"])]
+        got = money(res["issued_amount"], cur)
+        return [_p(f"The account qualified and a credit of {got} was issued on {res['issued_date']}.",
+                   f"账户符合条件，已于 {res['issued_date']} 发放 {got} 赠款。", ["C12", "C24"])]
     if s == "credit_pending":
         return [_p(f"The account qualifies for a credit of {amount}. It has not been issued yet.",
                    f"账户符合条件，应得赠款 {amount}，目前尚未发放。", ["C12"])]
@@ -109,6 +110,29 @@ def _status_points(res: dict) -> list[dict]:
         return [_p(f"The account qualifies for a credit of {amount}, but it has not been issued.",
                    f"账户符合条件，应得赠款 {amount}，但至今尚未发放。", ["C12"])]
     raise ValueError(s)
+
+
+def _mismatch_points(res: dict) -> list[dict]:
+    """The amount on the account differs from what the formula gives: show both, send to a person."""
+    if "issued_amount_differs_from_computed" not in res["flags"]:
+        return []
+    cur, got, calc = res["currency"], res["issued_amount"], res["credit_amount"]
+    diff = money(round(abs(got - calc), 2), cur)
+    points = [_p(
+        f"The amount issued ({money(got, cur)}) does not match the policy formula, which gives {money(calc, cur)}: a difference of {diff}. "
+        "I can't tell from the policy which figure is right, so a person needs to check this.",
+        f"实际发放的金额（{money(got, cur)}）与按政策公式算出的金额（{money(calc, cur)}）不一致，相差 {diff}。"
+        "仅凭政策无法判断哪个数字正确，需要人工核实。", ["C12"])]
+    if res["appeal_open"]:
+        points.append(_p(f"You can submit a ticket with supporting materials until {res['appeal_deadline']}.",
+                         f"您可以在 {res['appeal_deadline']} 之前提交工单并附上证明材料。", ["C28"]))
+    else:
+        points.append(_p(f"The 7-day window for a ticket closed on {res['appeal_deadline']}; please contact support and mention this difference.",
+                         f"提交工单的 7 天期限已于 {res['appeal_deadline']} 截止；请联系客服并说明这一差额。", ["C28"]))
+    if got > calc:
+        points.append(_p("If the higher amount turns out to be a mistake, the policy allows it to be corrected, including by revoking credits issued by mistake.",
+                         "如果多发的部分属于误发，政策允许予以纠正，包括收回误发的赠款。", ["C27"]))
+    return points
 
 
 def _timing_points(res: dict) -> list[dict]:
@@ -172,7 +196,7 @@ def build_answer(intent: str, res: dict) -> dict:
     elif intent == "eligibility":
         points = _status_points(res)
         if not blocked:
-            points += _ignored_points(res)
+            points += _mismatch_points(res) + _ignored_points(res)
             if res["status"] == "credit_overdue":
                 points += _timing_points(res)
             elif res["status"] in ("trial_in_progress", "credit_pending"):
@@ -180,7 +204,7 @@ def build_answer(intent: str, res: dict) -> dict:
     elif intent == "amount":
         points = _status_points(res)
         if res["status"] in ("credit_issued", "credit_pending", "credit_overdue"):
-            points = [_p(points[0]["en"], points[0]["zh"], ["C12"]), _formula_point(res)]
+            points = [_p(points[0]["en"], points[0]["zh"], ["C12"]), _formula_point(res)] + _mismatch_points(res)
         elif res["status"] == "trial_in_progress":
             points.append(_p("The amount depends on the final results, so it can't be computed yet. Formula: " + _rule("R24")["text_en"],
                              "金额取决于最终成效，目前无法计算。公式：" + _rule("R24")["text_zh"], ["C12"]))

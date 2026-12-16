@@ -29,7 +29,9 @@ Answers "why wasn't I credited, how much will I get, and when?" for one advertis
 | Explain the computed result in plain EN / ZH | **LLM**, checked by a guard | Plain language is what an LLM is good at. It is given facts and may only rephrase them. |
 | Citations | **Code** | Each fact carries the clause IDs of the rule that produced it. The LLM never chooses a citation. |
 
-The LLM never sees the raw account data and never does arithmetic. After it writes the reply, a **guard** compares the reply with the computed facts: same clause IDs, same dates, no number that isn't in the facts. If the check fails, the reply is thrown away and a plain template is shown instead. A wrong amount can't reach the user through wording.
+The LLM never sees the raw account data and never does arithmetic. Numbers a user types into the question are never used in the calculation either. After the LLM writes the reply, a **guard** compares the reply with the computed facts: same clause IDs, same dates, no number that isn't in the facts, and not much longer than the facts. If the check fails, the reply is thrown away and a plain template is shown instead. A wrong amount can't reach the user through wording.
+
+The engine also reconciles: if a credit was already issued and its amount differs from what the formula gives, the reply shows both figures and the difference, does not pick a side, and points to the ticket window (C28).
 
 Refusal works the same way: the classifier has an explicit `out_of_scope` intent, and is told that a wrong answer about money is worse than a refusal.
 
@@ -108,7 +110,7 @@ Per-question table: [`eval/results_offline.md`](eval/results_offline.md).
 
 **Caveat on the baseline number.** The keyword router and the gold questions were written by the same person in the same sitting, so 30/30 mostly shows that the engine, the citations and the scorer agree with the hand-worked gold answers. It says little about how the router handles questions it hasn't seen. The LLM row is the one that tests language understanding, and it will be filled in with whatever the run produces.
 
-Engine unit tests (16, hand-worked cases): `pytest -q`.
+Engine and guard unit tests (20, hand-worked cases): `pytest -q`.
 
 ## 5. Limitations
 
@@ -118,6 +120,7 @@ Engine unit tests (16, hand-worked cases): `pytest -q`.
 - **Assumptions the policy doesn't settle:** inclusive trial end date, Monday-to-Friday business days with no holiday calendar, half-up rounding to 2 decimals in every currency.
 - **Some clauses need human judgement.** "Reasons attributable to you" or "reputation risk" are decided upstream; here they arrive as events on the account. The tool explains them, it doesn't adjudicate them.
 - **A policy gap the tool can only flag.** With no credit received, the appeal window is 7 days from trial end (C28), but the credit isn't due for 14 days (C24). An advertiser who waits the full two weeks has already missed the window. The tool states both dates and routes the case to a person.
+- **The guard checks form, not meaning.** It catches a changed number, date or citation and off-topic padding. It would not catch a reply that keeps every number but flips "not issued" to "issued". The page shows status, amount and due date straight from the engine next to the text for that reason.
 - **Single-turn.** No follow-up questions, no memory, one advertiser at a time.
 - **Synthetic data.** Real account data would bring access control, privacy and data-freshness problems that are not addressed.
 

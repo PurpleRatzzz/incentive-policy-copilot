@@ -1,4 +1,5 @@
 """Hand-worked checks of the deterministic engine. Run: pytest -q"""
+import copy
 from datetime import date
 
 import pytest
@@ -100,3 +101,26 @@ def test_guard_rejects_changed_numbers_dates_and_citations():
     assert guard(good.replace("2026-12-20", "2026-12-21"), answer, "en")
     assert guard(good.replace("[C24]", "[C25]"), answer, "en")
     assert guard(good + " You will get 300 USD.", answer, "en")
+
+
+def test_guard_rejects_off_topic_padding():
+    answer = build_answer("timing", ev("ADV-002"))
+    good = "The audit is due by 2026-12-08 [C23]. Trial ended 2026-12-06; credit within 2 weeks, by 2026-12-20, 2 business days [C24]."
+    assert guard(good + " 庆历四年春，滕子京谪守巴陵郡。" * 40, answer, "en")
+
+
+@pytest.mark.parametrize("issued, over", [(50.00, False), (60.00, True)])
+def test_issued_amount_is_reconciled_with_the_formula(issued, over):
+    adv = copy.deepcopy(get_advertiser("ADV-001"))  # formula gives 55.40
+    adv["credit"]["amount"] = issued
+    res = evaluate(adv)
+    assert "issued_amount_differs_from_computed" in res["flags"]
+    assert (res["credit_amount"], res["issued_amount"]) == (55.40, issued)
+    answer = build_answer("amount", res)
+    text = " ".join(p["en"] for p in answer["points"])
+    assert f"{issued:.2f} USD" in text and "55.40 USD" in text
+    assert ("C27" in answer["citations"]) is over and "C28" in answer["citations"]
+
+
+def test_matching_issued_amount_raises_no_flag():
+    assert ev("ADV-001")["flags"] == []
