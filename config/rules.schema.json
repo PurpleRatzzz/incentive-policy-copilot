@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Incentive policy rule config",
+  "type": "object",
+  "required": ["policy_id", "policy_title", "source_url", "retrieved", "policy_version", "date_conventions", "offer_parameters", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "policy_id": {"type": "string"},
+    "policy_title": {"type": "string"},
+    "source_url": {"type": "string", "pattern": "^https://"},
+    "retrieved": {"type": "string", "format": "date"},
+    "policy_version": {"type": "string"},
+    "date_conventions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "offer_parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "clause_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "clause_ids": {"$ref": "#/$defs/clause_ids"}
+        }
+      }
+    },
+    "rules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/rule"}}
+  },
+  "$defs": {
+    "clause_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^C[0-9]+$"}},
+    "condition": {
+      "type": "object",
+      "required": ["field", "op"],
+      "additionalProperties": false,
+      "properties": {
+        "field": {"type": "string"},
+        "op": {"enum": ["eq", "in", "gte", "lte", "is_true"]},
+        "value": {},
+        "value_field": {"type": "string"}
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "type", "clause_ids", "text_en", "text_zh"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^R[0-9]+$"},
+        "type": {"enum": ["eligibility", "trial_condition", "disqualification", "credit_trigger", "credit_amount", "threshold", "timing", "appeal", "revocation", "usage", "guarantee", "amendment"]},
+        "clause_ids": {"$ref": "#/$defs/clause_ids"},
+        "text_en": {"type": "string", "minLength": 10},
+        "text_zh": {"type": "string", "minLength": 5},
+        "fail_en": {"type": "string"},
+        "fail_zh": {"type": "string"},
+        "check": {"$ref": "#/$defs/condition"},
+        "applies_if": {"$ref": "#/$defs/condition"},
+        "event": {
+          "type": "object",
+          "required": ["type", "window"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"type": "string"},
+            "window": {"enum": ["during_trial", "before_issuance", "any_time"]}
+          }
+        },
+        "params": {"type": "object"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"enum": ["eligibility", "trial_condition"]}}},
+          "then": {"anyOf": [{"required": ["check"]}, {"required": ["event"]}], "required": ["fail_en", "fail_zh"]}
+        },
+        {
+          "if": {"properties": {"type": {"const": "disqualification"}}},
+          "then": {"required": ["event", "fail_en", "fail_zh"]}
+        },
+        {
+          "if": {"properties": {"type": {"enum": ["credit_amount", "threshold", "timing", "appeal"]}}},
+          "then": {"required": ["params"]}
+        }
+      ]
+    }
+  }
+}
