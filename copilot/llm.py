@@ -51,8 +51,10 @@ Write a short, plain-language reply in the requested language, for a business re
 - Answer the question in the first sentence.
 - Use only the facts given. Add no new numbers, dates, conditions or advice.
 - Keep every amount and every date exactly as written (dates stay in YYYY-MM-DD form).
-- After each statement, cite its clause IDs in square brackets, for example [C12] or [C24, C28]. Every clause ID in the \
-facts must appear at least once, and no other clause ID may appear.
+- Cite clause IDs in square brackets right after the statement they support, for example [C12] or [C24, C28]. Every \
+clause ID in the facts must appear at least once, and no other clause ID may appear. A fact listed without brackets \
+needs no citation.
+- Output only the reply itself.
 - No greeting, no sign-off, no markdown headings."""
 
 
@@ -118,7 +120,7 @@ def classify_keywords(question: str) -> dict:
 
 def explain_llm(question: str, points: list[dict], lang: str) -> str:
     facts = "\n".join(
-        f"- {p[lang]}" + (f" [{', '.join(p['clauses'])}]" if p["clauses"] else " [no clause needed]") for p in points
+        f"- {p[lang]}" + (f" [{', '.join(p['clauses'])}]" if p["clauses"] else "") for p in points
     )
     language = "Simplified Chinese" if lang == "zh" else "English"
     response = _get_client().messages.create(

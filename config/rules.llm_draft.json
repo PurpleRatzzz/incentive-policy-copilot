@@ -1,0 +1,517 @@
+{
+  "policy_id": "tiktok-new-campaign-rebate-2026",
+  "policy_title": "Terms and Conditions of New Campaign Rebates (TikTok Ads Manager)",
+  "source_url": "https://ads.tiktok.com/help/article/terms-of-use-website-conversions-campaign-rebate?lang=en",
+  "retrieved": "2026-12-16",
+  "policy_version": "December 2026",
+  "date_conventions": {
+    "trial_period": "Days indicated in the product interface, counted from the date the ad campaign starts to run",
+    "final_audit": "Within 2 business days after the end of the Trial Period",
+    "issuance": "Within 2 weeks after the end of the Trial Period, subject to extra time in special circumstances",
+    "appeal_window": "7 days from receipt of Ad Credits, or from the end of the Trial Period if no Ad Credits were received"
+  },
+  "offer_parameters": [
+    {
+      "name": "trial_period_days",
+      "description": "Recommended number of days the campaign must run continuously; shown in the product interface, not in the policy text.",
+      "clause_ids": [
+        "C3",
+        "C9"
+      ]
+    },
+    {
+      "name": "target_results",
+      "description": "Minimum number of conversions, lead form submissions, landing page views or other optimization results set in the campaign creation interface.",
+      "clause_ids": [
+        "C3"
+      ]
+    },
+    {
+      "name": "minimum_daily_budget",
+      "description": "Minimum daily campaign budget required for the rebate; shown in the product interface, not in the policy text.",
+      "clause_ids": [
+        "C10"
+      ]
+    },
+    {
+      "name": "minimum_spend_amount",
+      "description": "Aggregate minimum daily budget over the Trial Period.",
+      "clause_ids": [
+        "C10"
+      ]
+    },
+    {
+      "name": "campaign_cap",
+      "description": "Campaign cap set by TikTok for the offer; value not stated in the policy text.",
+      "clause_ids": [
+        "C5"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "type": "eligibility",
+      "clause_ids": [
+        "C4"
+      ],
+      "text_en": "The advertiser must have a TikTok Ads Manager account in good standing.",
+      "text_zh": "广告主必须拥有状态良好的 TikTok Ads Manager 账户。",
+      "fail_en": "The TikTok Ads Manager account is not in good standing.",
+      "fail_zh": "TikTok Ads Manager 账户状态不佳。",
+      "check": {
+        "field": "account_status_at_enrollment",
+        "op": "eq",
+        "value": "good_standing"
+      }
+    },
+    {
+      "id": "R2",
+      "type": "eligibility",
+      "clause_ids": [
+        "C6"
+      ],
+      "text_en": "The advertiser must have been invited to receive the rebate offer.",
+      "text_zh": "广告主必须已被邀请参与返利优惠。",
+      "fail_en": "The advertiser was not invited to the rebate offer.",
+      "fail_zh": "广告主未被邀请参与返利优惠。",
+      "check": {
+        "field": "invited",
+        "op": "is_true"
+      }
+    },
+    {
+      "id": "R3",
+      "type": "eligibility",
+      "clause_ids": [
+        "C5"
+      ],
+      "text_en": "The advertiser must be a new advertiser placing its first eligible campaign or first eligible Traffic campaign, or must have been selected by TikTok for the offer period.",
+      "text_zh": "广告主必须是首次投放符合条件广告系列或首次投放符合条件流量广告系列的新广告主，或已被 TikTok 选定在优惠期内参与。",
+      "fail_en": "The advertiser is neither a new advertiser nor one selected for the offer.",
+      "fail_zh": "广告主既不是新广告主，也未被选定参与该优惠。",
+      "check": {
+        "field": "segment",
+        "op": "in",
+        "value": [
+          "new_advertiser",
+          "selected_advertiser"
+        ]
+      }
+    },
+    {
+      "id": "R4",
+      "type": "eligibility",
+      "clause_ids": [
+        "C5"
+      ],
+      "text_en": "The number of campaigns under the offer must not exceed the applicable campaign cap set by TikTok.",
+      "text_zh": "参与优惠的广告系列数量不得超过 TikTok 设定的适用广告系列上限。",
+      "fail_en": "The campaign cap for the offer has been exceeded.",
+      "fail_zh": "已超出该优惠的广告系列上限。",
+      "check": {
+        "field": "campaigns_under_offer",
+        "op": "lte",
+        "value_field": "campaign_cap"
+      }
+    },
+    {
+      "id": "R5",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C6"
+      ],
+      "text_en": "The campaign must be placed under the rebate offer while the offer is available.",
+      "text_zh": "广告系列必须在优惠可用期间，并在该优惠下投放。",
+      "fail_en": "The campaign was not placed under the rebate offer.",
+      "fail_zh": "广告系列未在该返利优惠下投放。",
+      "check": {
+        "field": "campaign.placed_under_offer",
+        "op": "is_true"
+      }
+    },
+    {
+      "id": "R6",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C7"
+      ],
+      "text_en": "The objective, destination, optimization goal and, if applicable, pixel optimization event must be set as recommended.",
+      "text_zh": "广告目标、投放目的地、优化目标以及（如适用）像素优化事件必须按推荐设置。",
+      "fail_en": "Objective, destination, optimization goal or pixel optimization event differs from the recommended settings.",
+      "fail_zh": "广告目标、投放目的地、优化目标或像素优化事件与推荐设置不一致。",
+      "check": {
+        "field": "campaign.recommended_settings",
+        "op": "is_true"
+      }
+    },
+    {
+      "id": "R7",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C8"
+      ],
+      "applies_if": {
+        "field": "campaign.uses_pixel",
+        "op": "is_true"
+      },
+      "text_en": "If a pixel is used, it must successfully send at least one set of event data to TikTok during the Trial Period.",
+      "text_zh": "如果使用了像素，其必须在试用期内至少成功向 TikTok 发送一组事件数据。",
+      "fail_en": "The pixel did not send at least one set of event data during the Trial Period.",
+      "fail_zh": "像素在试用期内未成功发送至少一组事件数据。",
+      "check": {
+        "field": "campaign.pixel_events",
+        "op": "gte",
+        "value": 1
+      }
+    },
+    {
+      "id": "R8",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C9"
+      ],
+      "text_en": "The campaign must run continuously for at least the recommended number of days, measured from its first impression.",
+      "text_zh": "广告系列必须从首次展示起连续运行至少推荐天数。",
+      "fail_en": "The campaign did not run continuously for the recommended number of days.",
+      "fail_zh": "广告系列未连续运行推荐的天数。",
+      "check": {
+        "field": "campaign.scheduled_days",
+        "op": "gte",
+        "value_field": "campaign.trial_period_days"
+      }
+    },
+    {
+      "id": "R9",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C9"
+      ],
+      "text_en": "Dayparting must be set to all day.",
+      "text_zh": "分时投放必须设置为全天。",
+      "fail_en": "Dayparting is not set to all day.",
+      "fail_zh": "分时投放未设置为全天。",
+      "check": {
+        "field": "campaign.dayparting_all_day",
+        "op": "is_true"
+      }
+    },
+    {
+      "id": "R10",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C10"
+      ],
+      "text_en": "The daily campaign budget must be set on or above the minimum daily budget required for the rebate.",
+      "text_zh": "每日广告系列预算必须设置为等于或高于返利所需的最低每日预算。",
+      "fail_en": "The daily campaign budget is below the required minimum daily budget.",
+      "fail_zh": "每日广告系列预算低于返利要求的最低每日预算。",
+      "check": {
+        "field": "campaign.daily_budget",
+        "op": "gte",
+        "value_field": "campaign.minimum_daily_budget"
+      }
+    },
+    {
+      "id": "R11",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C10"
+      ],
+      "text_en": "The account must maintain sufficient balance for the daily campaign budget during the Trial Period.",
+      "text_zh": "在试用期内，账户余额必须足以支付每日广告系列预算。",
+      "fail_en": "The account balance was insufficient for the daily campaign budget during the Trial Period.",
+      "fail_zh": "试用期内账户余额不足以支付每日广告系列预算。",
+      "check": {
+        "field": "payment_status",
+        "op": "eq",
+        "value": "sufficient_balance"
+      }
+    },
+    {
+      "id": "R12",
+      "type": "trial_condition",
+      "clause_ids": [
+        "C11"
+      ],
+      "text_en": "All recommendations shown in the TikTok Ads Manager interface during campaign creation must be followed.",
+      "text_zh": "必须遵循广告系列创建过程中 TikTok Ads Manager 界面提供的全部推荐。",
+      "fail_en": "Not all interface recommendations were followed during campaign creation.",
+      "fail_zh": "创建广告系列时未遵循全部界面推荐。",
+      "check": {
+        "field": "campaign.followed_recommendations",
+        "op": "is_true"
+      }
+    },
+    {
+      "id": "R13",
+      "type": "disqualification",
+      "clause_ids": [
+        "C9"
+      ],
+      "text_en": "The advertiser must not pause the campaign within the Trial Period.",
+      "text_zh": "广告主不得在试用期内暂停广告系列。",
+      "event": {
+        "type": "paused_by_advertiser",
+        "window": "during_trial"
+      },
+      "fail_en": "The advertiser paused the campaign within the Trial Period, cancelling eligibility.",
+      "fail_zh": "广告主在试用期内暂停了广告系列，资格已取消。"
+    },
+    {
+      "id": "R14",
+      "type": "disqualification",
+      "clause_ids": [
+        "C14"
+      ],
+      "text_en": "Changing any ad settings of the Trial Campaign before the end of the Trial Period cancels eligibility.",
+      "text_zh": "在试用期结束前更改试用广告系列的任何广告设置将取消资格。",
+      "event": {
+        "type": "settings_changed",
+        "window": "during_trial"
+      },
+      "fail_en": "Ad settings were changed during the Trial Period, cancelling eligibility.",
+      "fail_zh": "试用期内更改了广告设置，资格已取消。"
+    },
+    {
+      "id": "R15",
+      "type": "disqualification",
+      "clause_ids": [
+        "C15"
+      ],
+      "text_en": "If materials provided or linked by the advertiser are removed or restricted for breach of laws or TikTok policies, eligibility is cancelled.",
+      "text_zh": "如广告主提供或关联的材料因违反法律或 TikTok 政策而被移除或限制访问，资格将被取消。",
+      "event": {
+        "type": "content_removed",
+        "window": "any_time"
+      },
+      "fail_en": "Campaign content was removed or restricted, cancelling eligibility.",
+      "fail_zh": "广告系列内容被移除或限制访问，资格已取消。"
+    },
+    {
+      "id": "R16",
+      "type": "disqualification",
+      "clause_ids": [
+        "C16"
+      ],
+      "text_en": "Abnormal cheating or fraudulent behaviour identified in connection with the account cancels eligibility.",
+      "text_zh": "若识别出与账户相关的异常作弊或欺诈行为，资格将被取消。",
+      "event": {
+        "type": "fraud_detected",
+        "window": "any_time"
+      },
+      "fail_en": "Cheating or fraudulent behaviour was detected, cancelling eligibility.",
+      "fail_zh": "检测到作弊或欺诈行为，资格已取消。"
+    },
+    {
+      "id": "R17",
+      "type": "disqualification",
+      "clause_ids": [
+        "C17"
+      ],
+      "text_en": "Editing or changing account information before Ad Credits are issued cancels eligibility.",
+      "text_zh": "在广告积分发放前编辑或更改账户信息将取消资格。",
+      "event": {
+        "type": "account_info_edited",
+        "window": "before_issuance"
+      },
+      "fail_en": "Account information was edited before Ad Credits were issued, cancelling eligibility.",
+      "fail_zh": "广告积分发放前编辑了账户信息，资格已取消。"
+    },
+    {
+      "id": "R18",
+      "type": "disqualification",
+      "clause_ids": [
+        "C17"
+      ],
+      "text_en": "Suspension or restriction of the TikTok Ads Manager account for policy violations cancels eligibility.",
+      "text_zh": "因违反政策而导致 TikTok Ads Manager 账户被暂停或限制，将取消资格。",
+      "event": {
+        "type": "account_suspended",
+        "window": "any_time"
+      },
+      "fail_en": "The account was suspended or restricted, cancelling eligibility.",
+      "fail_zh": "账户被暂停或限制，资格已取消。"
+    },
+    {
+      "id": "R19",
+      "type": "disqualification",
+      "clause_ids": [
+        "C18"
+      ],
+      "text_en": "If the promoted website, products, services or the advertiser's action is found to violate applicable law, eligibility is cancelled.",
+      "text_zh": "如推广的网站、产品或服务或广告主的行为被认定违反适用法律，资格将被取消。",
+      "event": {
+        "type": "illegal_product",
+        "window": "any_time"
+      },
+      "fail_en": "The promoted offering or the advertiser's action violated applicable law, cancelling eligibility.",
+      "fail_zh": "推广的产品或服务或广告主的行为违反适用法律，资格已取消。"
+    },
+    {
+      "id": "R20",
+      "type": "disqualification",
+      "clause_ids": [
+        "C19"
+      ],
+      "text_en": "Delivery suspended or terminated for reasons attributable to the advertiser cancels eligibility.",
+      "text_zh": "因广告主自身原因导致投放被暂停或终止，将取消资格。",
+      "event": {
+        "type": "delivery_suspended_advertiser",
+        "window": "any_time"
+      },
+      "fail_en": "Delivery was suspended for reasons attributable to the advertiser, cancelling eligibility.",
+      "fail_zh": "因广告主自身原因投放被暂停，资格已取消。"
+    },
+    {
+      "id": "R21",
+      "type": "disqualification",
+      "clause_ids": [
+        "C20"
+      ],
+      "text_en": "Delivery suspended due to reputation risk or adverse social evaluation of the advertiser's offering cancels eligibility.",
+      "text_zh": "因广告主网站、产品或服务的声誉风险或不良社会评价导致投放被暂停，将取消资格。",
+      "event": {
+        "type": "reputation_suspension",
+        "window": "any_time"
+      },
+      "fail_en": "Delivery was suspended for reputation risk, cancelling eligibility.",
+      "fail_zh": "因声誉风险投放被暂停，资格已取消。"
+    },
+    {
+      "id": "R22",
+      "type": "disqualification",
+      "clause_ids": [
+        "C21"
+      ],
+      "text_en": "Delivery suspended for other reasons not attributable to the TikTok Ads Manager platform cancels eligibility.",
+      "text_zh": "因非 TikTok Ads Manager 平台原因导致的其他投放暂停，将取消资格。",
+      "event": {
+        "type": "other_suspension",
+        "window": "any_time"
+      },
+      "fail_en": "Delivery was suspended for other reasons not attributable to the platform, cancelling eligibility.",
+      "fail_zh": "因其他非平台原因投放被暂停，资格已取消。"
+    },
+    {
+      "id": "R23",
+      "type": "credit_trigger",
+      "clause_ids": [
+        "C3",
+        "C12"
+      ],
+      "text_en": "Ad Credits are triggered if the Trial Campaign fails to bring 100% of the Target Results within the Trial Period.",
+      "text_zh": "若试用广告系列在试用期内未达到 100% 的目标结果，则触发广告积分。"
+    },
+    {
+      "id": "R24",
+      "type": "credit_amount",
+      "clause_ids": [
+        "C12"
+      ],
+      "text_en": "Ad Credits equal (Target Results minus actual results) multiplied by (Base Spend Amount divided by Target Results), where Base Spend Amount is the lower of actual ad costs in the Trial Period and the Minimum Spend Amount.",
+      "text_zh": "广告积分金额 =（目标结果 − 实际结果）×（基础消费金额 ÷ 目标结果），其中基础消费金额为试用期实际广告费用与最低消费金额两者中的较低者。",
+      "params": {
+        "formula": "(target_results - actual_results) * (base_spend_amount / target_results)",
+        "base_spend_amount": "min(actual_ad_costs_in_trial_period, minimum_spend_amount)"
+      }
+    },
+    {
+      "id": "R25",
+      "type": "threshold",
+      "clause_ids": [
+        "C25"
+      ],
+      "text_en": "The minimum amount for issuance of Ad Credits is 0.01 in local currency; below this, no Ad Credits may be received.",
+      "text_zh": "广告积分发放的最低金额为当地货币 0.01；低于此金额可能无法获得任何广告积分。",
+      "params": {
+        "min_amount": 0.01,
+        "currency": "local_currency"
+      }
+    },
+    {
+      "id": "R26",
+      "type": "timing",
+      "clause_ids": [
+        "C23"
+      ],
+      "text_en": "Eligibility for Ad Credits is subject to a final audit conducted within 2 business days after the end of the Trial Period.",
+      "text_zh": "广告积分资格须经试用期结束后 2 个工作日内进行的最终审核。",
+      "params": {
+        "audit_days": 2,
+        "unit": "business_days"
+      }
+    },
+    {
+      "id": "R27",
+      "type": "timing",
+      "clause_ids": [
+        "C24"
+      ],
+      "text_en": "Eligible Ad Credits are issued within 2 weeks after the end of the Trial Period, with possible extra days in special circumstances.",
+      "text_zh": "符合条件的广告积分将在试用期结束后 2 周内发放，特殊情况下可能需要额外等待数日。",
+      "params": {
+        "issuance_weeks": 2,
+        "extension_possible": true
+      }
+    },
+    {
+      "id": "R28",
+      "type": "appeal",
+      "clause_ids": [
+        "C28"
+      ],
+      "text_en": "Questions or appeals must be submitted with supporting materials within 7 days from receipt of Ad Credits, or from the end of the Trial Period if none were received; late submission waives the right to request Ad Credits.",
+      "text_zh": "如有疑问或申诉，须在收到广告积分后 7 天内、或未收到广告积分则在试用期结束后 7 天内附上证明材料提交；逾期提交即视为放弃申请广告积分的权利。",
+      "params": {
+        "window_days": 7,
+        "late_submission": "waiver_of_right"
+      }
+    },
+    {
+      "id": "R29",
+      "type": "revocation",
+      "clause_ids": [
+        "C22"
+      ],
+      "text_en": "If Ad Credits have been issued and any cancellation circumstance is detected, TikTok will revoke the issued Ad Credits.",
+      "text_zh": "如已发放广告积分且检测到任何取消资格的情形，TikTok 将撤销已发放的广告积分。"
+    },
+    {
+      "id": "R30",
+      "type": "revocation",
+      "clause_ids": [
+        "C27"
+      ],
+      "text_en": "Ad Credits issued by mistake due to product malfunctions may be revoked by TikTok.",
+      "text_zh": "因产品故障错误发放的广告积分，TikTok 可以予以撤销。"
+    },
+    {
+      "id": "R31",
+      "type": "usage",
+      "clause_ids": [
+        "C26"
+      ],
+      "text_en": "Ad Credits are non-transferable, have no cash value, are valid only for ad placement via TikTok Ads Manager, are single-use, cannot be combined with other promotions, and cannot be invoiced.",
+      "text_zh": "广告积分不可转让、无现金价值，仅可用于通过 TikTok Ads Manager 投放广告，仅限使用一次，不可与其他促销、优惠或折扣叠加使用，且不可开具发票。"
+    },
+    {
+      "id": "R32",
+      "type": "guarantee",
+      "clause_ids": [
+        "C13"
+      ],
+      "text_en": "TikTok makes no explicit or implied guarantee of the performance, investment returns or revenues of the campaign.",
+      "text_zh": "TikTok 不对广告系列的效果、投资回报或收入作出任何明示或暗示的保证。"
+    },
+    {
+      "id": "R33",
+      "type": "amendment",
+      "clause_ids": [
+        "C2"
+      ],
+      "text_en": "TikTok may amend or cancel any or all rebate availability at any time in its sole discretion where reasonably necessary for a legitimate reason, and may update or replace these Terms.",
+      "text_zh": "在合理必要且有正当理由的情况下，TikTok 可自行决定随时修改或取消全部或部分返利资格，并可更新或替换本条款。"
+    }
+  ]
+}
