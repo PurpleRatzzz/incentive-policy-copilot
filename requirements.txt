@@ -1,0 +1,4 @@
+anthropic>=2.0
+streamlit>=1.40
+jsonschema>=4.20
+pytest>=8.0
