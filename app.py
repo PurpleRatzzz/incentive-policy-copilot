@@ -48,7 +48,7 @@ with left:
     adv_id = st.selectbox("Advertiser", list(advertisers), index=list(advertisers).index(linked) if linked in advertisers else 0, format_func=lambda i: f"{i} · {advertisers[i]['name']}", label_visibility="collapsed")
     adv = advertisers[adv_id]
     camp = adv["campaign"]
-    st.markdown(f"**Why this account exists:** {adv['edge_case']}")
+    st.caption(f"Demo scenario (synthetic account): {adv['edge_case']}")
     yes_no = lambda flag: "yes" if flag else "no"  # noqa: E731
     cur = adv["currency"]
     st.markdown("**Account**")
