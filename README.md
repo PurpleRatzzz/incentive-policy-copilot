@@ -4,6 +4,8 @@ Answers "why wasn't I credited, how much will I get, and when?" for one advertis
 
 **中文简介：** 针对单个广告主，用中文或英文回答"为什么没拿到赠款、能拿多少、什么时候到账"，每句话都标出依据的政策条款。金额和日期由代码按规则计算，大模型只负责理解问题和把结果讲清楚。
 
+*本项目使用 Claude Code（Anthropic 的 AI 编程助手）协作完成：问题定义、方案设计和评测思路由我确定，代码主要由 Claude 编写。*
+
 > **Disclaimer.** Personal project. Not affiliated with, endorsed by, or connected to TikTok. It uses one publicly available policy page and synthetic advertiser data only. No real advertiser, account or internal data is involved. Nothing here is legal or financial advice.
 
 ![A Chinese question about an overdue credit, answered with cited clauses](docs/screenshot.png)
@@ -182,3 +184,7 @@ The API key is read from the environment only (or from Streamlit secrets when de
 ## Policy text and data
 
 The policy text in `data/policy.md` belongs to TikTok and is reproduced unmodified, with its source link, for analysis in a non-commercial personal project. All advertiser accounts in `data/advertisers.json` are invented by `scripts/make_mock_data.py`.
+
+## Credits
+
+Built with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant. I defined the problem, the hybrid design, the eval plan and the scope, and reviewed and directed the work; Claude wrote most of the code and the first draft of the rule config and this README.
