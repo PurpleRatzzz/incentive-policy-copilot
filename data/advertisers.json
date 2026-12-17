@@ -39,7 +39,8 @@
         "revoked": false,
         "revoked_date": null
       },
-      "edge_case": "Baseline: missed target, credit issued on time (C12, C24)."
+      "edge_case": "Baseline: missed target, credit issued on time (C12, C24).",
+      "edge_case_zh": "基准情况：未达标，赠款按时发放（C12、C24）。"
     },
     {
       "id": "ADV-002",
@@ -73,7 +74,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Overspend: spent 540 but Base Spend is capped at the 350 Minimum Spend Amount (C12). Credit pending."
+      "edge_case": "Overspend: spent 540 but Base Spend is capped at the 350 Minimum Spend Amount (C12). Credit pending.",
+      "edge_case_zh": "超额消耗：实际花了 540，但基准消耗金额以 350 的最低消耗金额为上限（C12）。赠款待发放。"
     },
     {
       "id": "ADV-003",
@@ -107,7 +109,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Target met (112 of 100), so no credit is due (C3, C12)."
+      "edge_case": "Target met (112 of 100), so no credit is due (C3, C12).",
+      "edge_case_zh": "已达标（实际 112，目标 100），因此没有赠款（C3、C12）。"
     },
     {
       "id": "ADV-004",
@@ -141,7 +144,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Trial still running on the as-of date; audit deadline skips a weekend (C23, C24)."
+      "edge_case": "Trial still running on the as-of date; audit deadline skips a weekend (C23, C24).",
+      "edge_case_zh": "数据日期当天试投仍在进行；审核截止日跨过周末（C23、C24）。"
     },
     {
       "id": "ADV-005",
@@ -175,7 +179,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "New advertiser but never invited to the offer (C4, C6)."
+      "edge_case": "New advertiser but never invited to the offer (C4, C6).",
+      "edge_case_zh": "新广告主，但从未受邀参加活动（C4、C6）。"
     },
     {
       "id": "ADV-006",
@@ -209,7 +214,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Account was restricted (not in good standing) at opt-in (C4)."
+      "edge_case": "Account was restricted (not in good standing) at opt-in (C4).",
+      "edge_case_zh": "加入活动时账户处于受限状态（非良好状态）（C4）。"
     },
     {
       "id": "ADV-007",
@@ -249,7 +255,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Existing advertiser, not selected for the offer (C5)."
+      "edge_case": "Existing advertiser, not selected for the offer (C5).",
+      "edge_case_zh": "老广告主，未被选中参加活动（C5）。"
     },
     {
       "id": "ADV-008",
@@ -294,7 +301,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Selected existing advertiser, but this is campaign 3 against a cap of 2 (C5)."
+      "edge_case": "Selected existing advertiser, but this is campaign 3 against a cap of 2 (C5).",
+      "edge_case_zh": "被选中的老广告主，但这是第 3 个计划，上限为 2 个（C5）。"
     },
     {
       "id": "ADV-009",
@@ -328,7 +336,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Objective and optimization goal not set as recommended (C7)."
+      "edge_case": "Objective and optimization goal not set as recommended (C7).",
+      "edge_case_zh": "推广目标和优化目标没有按推荐设置（C7）。"
     },
     {
       "id": "ADV-010",
@@ -362,7 +371,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Uses a pixel that sent zero events in the Trial Period (C8)."
+      "edge_case": "Uses a pixel that sent zero events in the Trial Period (C8).",
+      "edge_case_zh": "使用了 Pixel，但试投期内没有回传任何事件（C8）。"
     },
     {
       "id": "ADV-011",
@@ -396,7 +406,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "No pixel used, so the pixel rule does not apply (C8). Under-delivery: spent 150 of 175, Base Spend is the actual 150 (C12)."
+      "edge_case": "No pixel used, so the pixel rule does not apply (C8). Under-delivery: spent 150 of 175, Base Spend is the actual 150 (C12).",
+      "edge_case_zh": "未使用 Pixel，因此 Pixel 规则不适用（C8）。投放不足：175 中只花了 150，基准消耗金额取实际的 150（C12）。"
     },
     {
       "id": "ADV-012",
@@ -430,7 +441,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Campaign scheduled for 5 days against a 7-day Trial Period (C9)."
+      "edge_case": "Campaign scheduled for 5 days against a 7-day Trial Period (C9).",
+      "edge_case_zh": "计划排期只有 5 天，而试投期为 7 天（C9）。"
     },
     {
       "id": "ADV-013",
@@ -464,7 +476,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Dayparting set to evenings only, not all day (C9)."
+      "edge_case": "Dayparting set to evenings only, not all day (C9).",
+      "edge_case_zh": "投放时段只设了晚间，不是全天（C9）。"
     },
     {
       "id": "ADV-014",
@@ -504,7 +517,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Advertiser paused the campaign on day 4 of the trial (C9, C19)."
+      "edge_case": "Advertiser paused the campaign on day 4 of the trial (C9, C19).",
+      "edge_case_zh": "广告主在试投第 4 天暂停了计划（C9、C19）。"
     },
     {
       "id": "ADV-015",
@@ -538,7 +552,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Daily budget 300 set below the 500 minimum (C10)."
+      "edge_case": "Daily budget 300 set below the 500 minimum (C10).",
+      "edge_case_zh": "日预算设为 300，低于 500 的最低要求（C10）。"
     },
     {
       "id": "ADV-016",
@@ -578,7 +593,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Card payment failed; balance ran out and delivery stopped mid-trial (C10, C19)."
+      "edge_case": "Card payment failed; balance ran out and delivery stopped mid-trial (C10, C19).",
+      "edge_case_zh": "银行卡扣款失败；余额耗尽，投放在试投中途停止（C10、C19）。"
     },
     {
       "id": "ADV-017",
@@ -612,7 +628,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Turned off the recommended automated presets at creation (C11, C5)."
+      "edge_case": "Turned off the recommended automated presets at creation (C11, C5).",
+      "edge_case_zh": "创建计划时关闭了推荐的自动预设（C11、C5）。"
     },
     {
       "id": "ADV-018",
@@ -652,7 +669,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Changed the budget on day 3 of the trial (C14)."
+      "edge_case": "Changed the budget on day 3 of the trial (C14).",
+      "edge_case_zh": "试投第 3 天修改了预算（C14）。"
     },
     {
       "id": "ADV-019",
@@ -697,7 +715,8 @@
         "revoked": false,
         "revoked_date": null
       },
-      "edge_case": "Edited creatives AFTER the Trial Period ended: not disqualifying (C14). Appeal window closes exactly on the as-of date (C28)."
+      "edge_case": "Edited creatives AFTER the Trial Period ended: not disqualifying (C14). Appeal window closes exactly on the as-of date (C28).",
+      "edge_case_zh": "试投期结束之后才更换素材：不影响资格（C14）。申诉期正好在数据日期当天截止（C28）。"
     },
     {
       "id": "ADV-020",
@@ -737,7 +756,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Ad creative removed for a policy breach during the trial (C15)."
+      "edge_case": "Ad creative removed for a policy breach during the trial (C15).",
+      "edge_case_zh": "试投期间广告素材因违规被移除（C15）。"
     },
     {
       "id": "ADV-021",
@@ -782,7 +802,8 @@
         "revoked": true,
         "revoked_date": "2026-12-05"
       },
-      "edge_case": "Credit issued, then fraud detected: credit revoked (C16, C22)."
+      "edge_case": "Credit issued, then fraud detected: credit revoked (C16, C22).",
+      "edge_case_zh": "赠款发放后被发现欺诈：赠款被收回（C16、C22）。"
     },
     {
       "id": "ADV-022",
@@ -822,7 +843,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Edited account info after the trial ended but BEFORE credits were issued: disqualified (C17)."
+      "edge_case": "Edited account info after the trial ended but BEFORE credits were issued: disqualified (C17).",
+      "edge_case_zh": "试投结束后、赠款发放之前修改了账户信息：资格被取消（C17）。"
     },
     {
       "id": "ADV-023",
@@ -867,7 +889,8 @@
         "revoked": false,
         "revoked_date": null
       },
-      "edge_case": "Zero results, so the credit equals the full Base Spend (C12). Account info edited AFTER issuance: allowed (C17)."
+      "edge_case": "Zero results, so the credit equals the full Base Spend (C12). Account info edited AFTER issuance: allowed (C17).",
+      "edge_case_zh": "成效为零，赠款等于全部基准消耗金额（C12）。赠款发放之后才修改账户信息：允许（C17）。"
     },
     {
       "id": "ADV-024",
@@ -901,7 +924,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Eligible, but no credit 24 days after the trial: past the 2-week window, and the 7-day appeal window has also passed (C24, C28)."
+      "edge_case": "Eligible, but no credit 24 days after the trial: past the 2-week window, and the 7-day appeal window has also passed (C24, C28).",
+      "edge_case_zh": "符合条件，但试投结束 24 天后仍未收到赠款：已超过 2 周期限，7 天申诉期也已过（C24、C28）。"
     },
     {
       "id": "ADV-025",
@@ -935,7 +959,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "Missed target by 1 result; computed credit 0.006 is below the 0.01 minimum (C25)."
+      "edge_case": "Missed target by 1 result; computed credit 0.006 is below the 0.01 minimum (C25).",
+      "edge_case_zh": "只差 1 个成效达标；算出的赠款 0.006 低于 0.01 的最低发放金额（C25）。"
     },
     {
       "id": "ADV-026",
@@ -975,7 +1000,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Delivery suspended for reputation risk (C20)."
+      "edge_case": "Delivery suspended for reputation risk (C20).",
+      "edge_case_zh": "因声誉风险，投放被暂停（C20）。"
     },
     {
       "id": "ADV-027",
@@ -1015,7 +1041,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Promoted service found to violate local lending law (C18)."
+      "edge_case": "Promoted service found to violate local lending law (C18).",
+      "edge_case_zh": "所推广的服务被认定违反当地借贷法规（C18）。"
     },
     {
       "id": "ADV-028",
@@ -1055,7 +1082,8 @@
         }
       ],
       "credit": null,
-      "edge_case": "Delivery suspended after the advertiser's store host went down: not attributable to the platform (C21)."
+      "edge_case": "Delivery suspended after the advertiser's store host went down: not attributable to the platform (C21).",
+      "edge_case_zh": "广告主的店铺托管服务宕机后投放被暂停：不可归因于平台（C21）。"
     },
     {
       "id": "ADV-029",
@@ -1094,7 +1122,8 @@
         "revoked": true,
         "revoked_date": "2026-12-03"
       },
-      "edge_case": "Target met, yet a 42.00 credit was issued by a system malfunction and then revoked (C27)."
+      "edge_case": "Target met, yet a 42.00 credit was issued by a system malfunction and then revoked (C27).",
+      "edge_case_zh": "已达标，但系统故障误发了 42.00 赠款，随后被收回（C27）。"
     },
     {
       "id": "ADV-030",
@@ -1128,7 +1157,8 @@
       },
       "events": [],
       "credit": null,
-      "edge_case": "First Traffic campaign; trial ended the day before the as-of date. Audit and credit both still pending, appeal window open (C5, C23, C24, C28)."
+      "edge_case": "First Traffic campaign; trial ended the day before the as-of date. Audit and credit both still pending, appeal window open (C5, C23, C24, C28).",
+      "edge_case_zh": "首个“访问量”计划；试投在数据日期前一天结束。审核和赠款都还在等待中，申诉期仍开放（C5、C23、C24、C28）。"
     }
   ]
 }
