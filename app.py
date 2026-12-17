@@ -49,18 +49,32 @@ with left:
     adv = advertisers[adv_id]
     camp = adv["campaign"]
     st.markdown(f"**Why this account exists:** {adv['edge_case']}")
+    yes_no = lambda flag: "yes" if flag else "no"  # noqa: E731
+    cur = adv["currency"]
+    st.markdown("**Account**")
     st.table({
-        "Region / currency": f"{adv['region']} / {adv['currency']}",
+        "Region / currency": f"{adv['region']} / {cur}",
         "Account created": adv["account_created"],
+        "Status at opt-in": adv["account_status_at_enrollment"].replace("_", " "),
         "Segment": adv["segment"].replace("_", " "),
-        "Invited to offer": "yes" if adv["invited"] else "no",
+        "Invited to offer": yes_no(adv["invited"]),
+        "Campaigns under offer / cap": f"{adv['campaigns_under_offer']} / {adv['campaign_cap']}",
         "Payment status": adv["payment_status"].replace("_", " "),
-        "Enrolment date": camp["enrollment_date"],
-        "Trial period": f"{camp['trial_period_days']} days",
-        "Results": f"{camp['actual_results']} of {camp['target_results']} {camp['result_type']}",
-        "Spend / minimum": f"{money(camp['actual_spend'], adv['currency'])} / {money(camp['minimum_daily_budget'] * camp['trial_period_days'], adv['currency'])}",
-        "Events": "; ".join(f"{e['date']} {e['type'].replace('_', ' ')}" for e in adv["events"]) or "none",
         "Prior credits": "; ".join(f"{c['program']} {c['amount']}" for c in adv["prior_credits"]) or "none",
+    })
+    st.markdown("**Trial campaign**")
+    st.table({
+        "Placed under the offer": yes_no(camp["placed_under_offer"]),
+        "Enrolment date": camp["enrollment_date"],
+        "Trial period / scheduled": f"{camp['trial_period_days']} days / {camp['scheduled_days']} days",
+        "All-day delivery": yes_no(camp["dayparting_all_day"]),
+        "Recommended objective settings": yes_no(camp["recommended_settings"]),
+        "All interface recommendations": yes_no(camp["followed_recommendations"]),
+        "Pixel": f"used, {camp['pixel_events']} events sent" if camp["uses_pixel"] else "not used",
+        "Daily budget / minimum": f"{money(camp['daily_budget'], cur)} / {money(camp['minimum_daily_budget'], cur)}",
+        "Results": f"{camp['actual_results']} of {camp['target_results']} {camp['result_type']}",
+        "Spend / minimum spend": f"{money(camp['actual_spend'], cur)} / {money(camp['minimum_daily_budget'] * camp['trial_period_days'], cur)}",
+        "Events": "; ".join(f"{e['date']} {e['type'].replace('_', ' ')}" for e in adv["events"]) or "none",
     })
 
 with right:
