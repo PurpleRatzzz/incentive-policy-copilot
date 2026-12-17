@@ -90,9 +90,10 @@ with right:
             a, b, c = st.columns(3)
             a.metric("Status", res["status"].replace("_", " "))
             b.metric("Credit", "not known yet" if res["credit_amount"] is None else money(res["credit_amount"], res["currency"]))
-            c.metric("Credit due by", res["expected_issue_by"])
+            due_statuses = ("trial_in_progress", "credit_pending", "credit_overdue", "credit_issued")
+            c.metric("Credit due by", res["expected_issue_by"] if res["status"] in due_statuses else "n/a")
 
-            st.markdown("**Cited clauses** (verbatim from the policy)")
+            st.markdown("**Cited clauses**")
             for clause in out["cited_clauses"]:
                 with st.expander(f"{clause['id']} · {clause['title']}"):
                     st.write(clause["text"])

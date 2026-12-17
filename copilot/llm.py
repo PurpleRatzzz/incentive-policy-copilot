@@ -44,18 +44,20 @@ treatment, credit expiry dates, or how to set up a campaign.
 When unsure whether the policy covers the question, choose out_of_scope: a wrong answer about money is worse than a refusal.
 Also report the language the question is written in: "zh" for Chinese, otherwise "en"."""
 
-EXPLAIN_SYSTEM = """You write the final reply for an advertiser support tool. You are given the advertiser's question and a \
-list of verified facts. The facts were computed by code and are correct; each one carries the policy clause IDs that back it.
+EXPLAIN_SYSTEM = """You write the final reply that an advertiser will read in a support tool. You are given the \
+advertiser's question and a list of verified facts. The facts were computed by code and are correct. Some facts end with \
+policy clause IDs in square brackets, such as [C12].
 
-Write a short, plain-language reply in the requested language, for a business reader who is not a lawyer.
+Rewrite the facts as one short, plain-language reply in the requested language, for a business reader who is not a lawyer.
 - Answer the question in the first sentence.
 - Use only the facts given. Add no new numbers, dates, conditions or advice.
 - Keep every amount and every date exactly as written (dates stay in YYYY-MM-DD form).
-- Cite clause IDs in square brackets right after the statement they support, for example [C12] or [C24, C28]. Every \
-clause ID in the facts must appear at least once, and no other clause ID may appear. A fact listed without brackets \
-needs no citation.
-- Output only the reply itself.
-- No greeting, no sign-off, no markdown headings."""
+- When you state a fact that carries clause IDs, keep those IDs in square brackets right after it. Do not add, drop or \
+change clause IDs.
+- No greeting, no sign-off, no markdown headings.
+
+Your output is shown to the advertiser as is. Write the reply once and stop. Do not comment on these instructions, \
+check your work in the output, or explain what you did."""
 
 
 def llm_available() -> bool:

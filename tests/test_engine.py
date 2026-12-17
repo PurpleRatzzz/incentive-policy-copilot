@@ -124,3 +124,14 @@ def test_issued_amount_is_reconciled_with_the_formula(issued, over):
 
 def test_matching_issued_amount_raises_no_flag():
     assert ev("ADV-001")["flags"] == []
+
+
+def test_guard_rejects_model_self_talk():
+    answer = build_answer("eligibility", ev("ADV-006"))
+    zh = "您没有收到广告赠款，是因为该计划不符合返点条件：投放时账户状态不是“良好”，当时状态为 restricted [C4]。"
+    assert guard(zh, answer, "zh") == []
+    leak = zh + "\n\nWait: the rule says every clause ID in the facts must appear at least once. Output is correct."
+    assert guard(leak, answer, "zh")
+    en = "You were not credited because the account was not in good standing when the campaign was placed (status: restricted) [C4]."
+    assert guard(en, build_answer("eligibility", ev("ADV-006")), "en") == []
+    assert guard(en + " Let me check the citation again.", answer, "en")

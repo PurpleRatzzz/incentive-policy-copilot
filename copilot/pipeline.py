@@ -27,6 +27,15 @@ def _numbers(text: str) -> set[str]:
     return found
 
 
+# Phrases that belong to the model talking to itself, never to an advertiser.
+_META = re.compile(
+    r"\bwait\s*[:,\u2014-]|\bthe facts?\b|\bclause ids?\b|\binstructions?\b|\bcitations?\b|\boutput is\b|\bthe rule says\b|"
+    r"\bbrackets?\b|\bi (?:must|should|need to)\b|\blet me\b|\bcorrected reply\b|事实列表|条款编号|指令|方括号",
+    re.I,
+)
+_LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
+
+
 def guard(text: str, answer: dict, lang: str) -> list[str]:
     """Return the reasons the LLM wording is not faithful to the computed facts (empty = pass)."""
     reference = render_template(answer, lang)
@@ -42,6 +51,15 @@ def guard(text: str, answer: dict, lang: str) -> list[str]:
     extra_nums = _numbers(re.sub(r"C\d+", " ", text)) - ref_nums
     if extra_nums:
         problems.append(f"numbers not in the facts: {sorted(extra_nums)}")
+    meta = _META.search(text)
+    if meta:
+        problems.append(f"reply talks about its own instructions: '{meta.group(0)}'")
+    if lang == "zh":
+        # A Chinese reply should only contain the Latin words the facts contain (currency codes, status values).
+        allowed = {w.lower() for w in _LATIN_WORD.findall(reference)}
+        stray = [w for w in _LATIN_WORD.findall(re.sub(r"C\d+", " ", text)) if w.lower() not in allowed]
+        if len(stray) > 3:
+            problems.append(f"Chinese reply contains English text: {' '.join(stray[:6])}...")
     if len(text) > 2 * len(reference) + 200:
         problems.append(f"reply is {len(text)} characters for {len(reference)} characters of facts")
     return problems

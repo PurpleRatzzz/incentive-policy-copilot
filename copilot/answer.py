@@ -65,11 +65,11 @@ def _status_points(res: dict) -> list[dict]:
     """The headline for the account's current status, shared by eligibility/amount/timing."""
     s, cur, w = res["status"], res["currency"], res["working"]
     if s == "not_eligible":
-        return [_p("This campaign does not qualify for the rebate, so no Ad Credit is due.",
-                   "该计划不符合返点条件，因此没有广告赠款。", [])] + _failed_points(res)
+        return [_p("This campaign does not qualify for the rebate, so no Ad Credit is due. The reason:",
+                   "该计划不符合返点条件，因此没有广告赠款。原因是：", [])] + _failed_points(res)
     if s == "disqualified":
-        return [_p("Eligibility for the rebate was cancelled, so no Ad Credit is due.",
-                   "返点资格已被取消，因此没有广告赠款。", [])] + _failed_points(res)
+        return [_p("Eligibility for the rebate was cancelled, so no Ad Credit is due. The reason:",
+                   "返点资格已被取消，因此没有广告赠款。原因是：", [])] + _failed_points(res)
     if s == "credit_revoked":
         return [_p(f"A credit of {money(res['issued_amount'], cur)} was issued on {res['issued_date']} and has been revoked.",
                    f"{res['issued_date']} 曾发放 {money(res['issued_amount'], cur)} 赠款，现已被收回。", [])] \
