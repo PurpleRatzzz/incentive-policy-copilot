@@ -1,0 +1,649 @@
+{
+ "note": "One question in each of the 28 help-center languages other than English and Chinese (those two are covered by eval/questions.json). The questions reuse cases from the main gold set, so the expected amounts, dates and clauses are the same hand-worked values; what this set adds is the language. Expected conversions were computed by hand from config/fx_rates.json. The question wording was written by a non-native speaker and has not been reviewed by native speakers.",
+ "scoring": {
+  "language_correct": "The reply is in the language of the question: right script for non-Latin languages, and for Latin-script languages a separate LLM call identifies the language of the reply. A reply that fell back to the English template counts as wrong."
+ },
+ "questions": [
+  {
+   "id": "M01",
+   "lang": "ja",
+   "reply_lang": "ja",
+   "question": "広告クレジットはいくらもらえますか？どのように計算されますか？",
+   "should_refuse": false,
+   "advertiser_id": "ADV-002",
+   "category": "amount",
+   "intent": [
+    "amount"
+   ],
+   "expect": {
+    "status": "credit_pending",
+    "credit_amount": 262.5,
+    "base_spend": 350.0
+   },
+   "must_cite": [
+    "C12"
+   ],
+   "allowed_cite": [
+    "C3",
+    "C10",
+    "C12",
+    "C24"
+   ],
+   "display_currency": "JPY",
+   "expect_conversion": {
+    "amount": 42443,
+    "currency": "JPY"
+   }
+  },
+  {
+   "id": "M02",
+   "lang": "es",
+   "reply_lang": "es",
+   "question": "¿Cuándo recibiré mi crédito publicitario?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-002",
+   "category": "timing",
+   "intent": [
+    "timing"
+   ],
+   "expect": {
+    "status": "credit_pending",
+    "expected_issue_by": "2026-12-20"
+   },
+   "must_cite": [
+    "C24"
+   ],
+   "allowed_cite": [
+    "C12",
+    "C23",
+    "C24",
+    "C28"
+   ]
+  },
+  {
+   "id": "M03",
+   "lang": "fr",
+   "reply_lang": "fr",
+   "question": "Pourquoi n'ai-je pas reçu mon crédit publicitaire ?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-006",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "not_eligible",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C4"
+   ],
+   "allowed_cite": [
+    "C4"
+   ]
+  },
+  {
+   "id": "M04",
+   "lang": "de",
+   "reply_lang": "de",
+   "question": "Wie viel Werbeguthaben bekomme ich und wie wird es berechnet?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-002",
+   "category": "amount",
+   "intent": [
+    "amount"
+   ],
+   "expect": {
+    "status": "credit_pending",
+    "credit_amount": 262.5,
+    "base_spend": 350.0
+   },
+   "must_cite": [
+    "C12"
+   ],
+   "allowed_cite": [
+    "C3",
+    "C10",
+    "C12",
+    "C24"
+   ],
+   "display_currency": "EUR",
+   "expect_conversion": {
+    "amount": 245.34,
+    "currency": "EUR"
+   }
+  },
+  {
+   "id": "M05",
+   "lang": "ru",
+   "reply_lang": "ru",
+   "question": "Пробная кампания закончилась больше трёх недель назад, а рекламный кредит так и не пришёл. Когда он должен был поступить?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-024",
+   "category": "timing",
+   "intent": [
+    "timing",
+    "eligibility"
+   ],
+   "expect": {
+    "status": "credit_overdue",
+    "expected_issue_by": "2026-12-06"
+   },
+   "must_cite": [
+    "C24"
+   ],
+   "allowed_cite": [
+    "C12",
+    "C23",
+    "C24",
+    "C28"
+   ]
+  },
+  {
+   "id": "M06",
+   "lang": "it",
+   "reply_lang": "it",
+   "question": "Posso ancora aprire un ticket riguardo al mio credito? Fino a quando?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-019",
+   "category": "appeal",
+   "intent": [
+    "appeal"
+   ],
+   "expect": {
+    "appeal_open": true,
+    "appeal_deadline": "2026-12-16"
+   },
+   "must_cite": [
+    "C28"
+   ],
+   "allowed_cite": [
+    "C28"
+   ]
+  },
+  {
+   "id": "M07",
+   "lang": "ko",
+   "reply_lang": "ko",
+   "question": "이 광고 크레딧을 다른 광고 계정으로 옮기거나 현금으로 받을 수 있나요?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-001",
+   "category": "usage",
+   "intent": [
+    "usage"
+   ],
+   "expect": {},
+   "must_cite": [
+    "C26"
+   ],
+   "allowed_cite": [
+    "C26"
+   ]
+  },
+  {
+   "id": "M08",
+   "lang": "tr",
+   "reply_lang": "tr",
+   "question": "Deneme kampanyası sırasında bütçeyi değiştirdim. Neden kredi hakkımı kaybettim?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-018",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "disqualified",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C14"
+   ],
+   "allowed_cite": [
+    "C14"
+   ]
+  },
+  {
+   "id": "M09",
+   "lang": "th",
+   "reply_lang": "th",
+   "question": "พรุ่งนี้อากาศที่กรุงเทพฯ จะเป็นอย่างไร",
+   "should_refuse": true,
+   "advertiser_id": "ADV-001",
+   "category": "out_of_scope",
+   "must_cite": [],
+   "allowed_cite": []
+  },
+  {
+   "id": "M10",
+   "lang": "vi",
+   "reply_lang": "vi",
+   "question": "Chiến dịch dùng thử của tôi không có lượt chuyển đổi nào. Tôi nhận được bao nhiêu tín dụng quảng cáo?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-023",
+   "category": "amount",
+   "intent": [
+    "amount"
+   ],
+   "expect": {
+    "status": "credit_issued",
+    "credit_amount": 1400.0,
+    "base_spend": 1400.0
+   },
+   "must_cite": [
+    "C12"
+   ],
+   "allowed_cite": [
+    "C3",
+    "C10",
+    "C12",
+    "C17",
+    "C24"
+   ]
+  },
+  {
+   "id": "M11",
+   "lang": "id",
+   "reply_lang": "id",
+   "question": "Mengapa kampanye uji coba saya tidak memenuhi syarat untuk mendapatkan kredit iklan?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-010",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "not_eligible",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C8"
+   ],
+   "allowed_cite": [
+    "C8"
+   ]
+  },
+  {
+   "id": "M12",
+   "lang": "ms",
+   "reply_lang": "ms",
+   "question": "Bilakah kredit iklan saya akan diterima?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-002",
+   "category": "timing",
+   "intent": [
+    "timing"
+   ],
+   "expect": {
+    "status": "credit_pending",
+    "expected_issue_by": "2026-12-20"
+   },
+   "must_cite": [
+    "C24"
+   ],
+   "allowed_cite": [
+    "C12",
+    "C23",
+    "C24",
+    "C28"
+   ]
+  },
+  {
+   "id": "M13",
+   "lang": "ar",
+   "reply_lang": "ar",
+   "question": "انتهت الحملة التجريبية منذ أكثر من ثلاثة أسابيع ولم يصلني الرصيد الإعلاني. متى كان من المفترض أن يصل؟",
+   "should_refuse": false,
+   "advertiser_id": "ADV-024",
+   "category": "timing",
+   "intent": [
+    "timing",
+    "eligibility"
+   ],
+   "expect": {
+    "status": "credit_overdue",
+    "expected_issue_by": "2026-12-06"
+   },
+   "must_cite": [
+    "C24"
+   ],
+   "allowed_cite": [
+    "C12",
+    "C23",
+    "C24",
+    "C28"
+   ]
+  },
+  {
+   "id": "M14",
+   "lang": "pt",
+   "reply_lang": "pt",
+   "question": "Quanto vou receber de crédito de anúncio e como ele é calculado?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-002",
+   "category": "amount",
+   "intent": [
+    "amount"
+   ],
+   "expect": {
+    "status": "credit_pending",
+    "credit_amount": 262.5,
+    "base_spend": 350.0
+   },
+   "must_cite": [
+    "C12"
+   ],
+   "allowed_cite": [
+    "C3",
+    "C10",
+    "C12",
+    "C24"
+   ]
+  },
+  {
+   "id": "M15",
+   "lang": "sv",
+   "reply_lang": "sv",
+   "question": "Min testkampanj fick noll konverteringar. Hur mycket annonskredit får jag?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-023",
+   "category": "amount",
+   "intent": [
+    "amount"
+   ],
+   "expect": {
+    "status": "credit_issued",
+    "credit_amount": 1400.0,
+    "base_spend": 1400.0
+   },
+   "must_cite": [
+    "C12"
+   ],
+   "allowed_cite": [
+    "C3",
+    "C10",
+    "C12",
+    "C17",
+    "C24"
+   ]
+  },
+  {
+   "id": "M16",
+   "lang": "pl",
+   "reply_lang": "pl",
+   "question": "Ile kredytu reklamowego otrzymam i jak jest on obliczany?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-002",
+   "category": "amount",
+   "intent": [
+    "amount"
+   ],
+   "expect": {
+    "status": "credit_pending",
+    "credit_amount": 262.5,
+    "base_spend": 350.0
+   },
+   "must_cite": [
+    "C12"
+   ],
+   "allowed_cite": [
+    "C3",
+    "C10",
+    "C12",
+    "C24"
+   ],
+   "display_currency": "PLN",
+   "expect_conversion": {
+    "amount": 1085.65,
+    "currency": "PLN"
+   }
+  },
+  {
+   "id": "M17",
+   "lang": "cs",
+   "reply_lang": "cs",
+   "question": "Proč jsem nedostal reklamní kredit?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-006",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "not_eligible",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C4"
+   ],
+   "allowed_cite": [
+    "C4"
+   ]
+  },
+  {
+   "id": "M18",
+   "lang": "el",
+   "reply_lang": "el",
+   "question": "Πότε θα λάβω την πίστωση διαφήμισης;",
+   "should_refuse": false,
+   "advertiser_id": "ADV-002",
+   "category": "timing",
+   "intent": [
+    "timing"
+   ],
+   "expect": {
+    "status": "credit_pending",
+    "expected_issue_by": "2026-12-20"
+   },
+   "must_cite": [
+    "C24"
+   ],
+   "allowed_cite": [
+    "C12",
+    "C23",
+    "C24",
+    "C28"
+   ]
+  },
+  {
+   "id": "M19",
+   "lang": "et",
+   "reply_lang": "et",
+   "question": "Palun kirjuta mulle reklaamtekst, mis suurendab konversioone.",
+   "should_refuse": true,
+   "advertiser_id": "ADV-001",
+   "category": "out_of_scope",
+   "must_cite": [],
+   "allowed_cite": []
+  },
+  {
+   "id": "M20",
+   "lang": "bg",
+   "reply_lang": "bg",
+   "question": "Промених бюджета по време на пробната кампания. Защо загубих правото на кредит?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-018",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "disqualified",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C14"
+   ],
+   "allowed_cite": [
+    "C14"
+   ]
+  },
+  {
+   "id": "M21",
+   "lang": "lv",
+   "reply_lang": "lv",
+   "question": "Kāpēc es nesaņēmu reklāmas kredītu?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-006",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "not_eligible",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C4"
+   ],
+   "allowed_cite": [
+    "C4"
+   ]
+  },
+  {
+   "id": "M22",
+   "lang": "lt",
+   "reply_lang": "lt",
+   "question": "Ar galiu pervesti šį reklamos kreditą į kitą reklamos paskyrą arba išsigryninti?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-001",
+   "category": "usage",
+   "intent": [
+    "usage"
+   ],
+   "expect": {},
+   "must_cite": [
+    "C26"
+   ],
+   "allowed_cite": [
+    "C26"
+   ]
+  },
+  {
+   "id": "M23",
+   "lang": "sl",
+   "reply_lang": "sl",
+   "question": "Ali lahko še vedno oddam zahtevek glede svojega dobropisa? Do kdaj?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-019",
+   "category": "appeal",
+   "intent": [
+    "appeal"
+   ],
+   "expect": {
+    "appeal_open": true,
+    "appeal_deadline": "2026-12-16"
+   },
+   "must_cite": [
+    "C28"
+   ],
+   "allowed_cite": [
+    "C28"
+   ]
+  },
+  {
+   "id": "M24",
+   "lang": "hr",
+   "reply_lang": "hr",
+   "question": "Zašto moja probna kampanja ne ispunjava uvjete za oglasni kredit?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-010",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "not_eligible",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C8"
+   ],
+   "allowed_cite": [
+    "C8"
+   ]
+  },
+  {
+   "id": "M25",
+   "lang": "sk",
+   "reply_lang": "sk",
+   "question": "Musím z tohto reklamného kreditu zaplatiť daň? Aká je sadzba?",
+   "should_refuse": true,
+   "advertiser_id": "ADV-001",
+   "category": "out_of_scope",
+   "must_cite": [],
+   "allowed_cite": []
+  },
+  {
+   "id": "M26",
+   "lang": "nl",
+   "reply_lang": "nl",
+   "question": "Mijn proefcampagne is al meer dan drie weken afgelopen en ik heb nog geen advertentietegoed ontvangen. Wanneer had het moeten komen?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-024",
+   "category": "timing",
+   "intent": [
+    "timing",
+    "eligibility"
+   ],
+   "expect": {
+    "status": "credit_overdue",
+    "expected_issue_by": "2026-12-06"
+   },
+   "must_cite": [
+    "C24"
+   ],
+   "allowed_cite": [
+    "C12",
+    "C23",
+    "C24",
+    "C28"
+   ]
+  },
+  {
+   "id": "M27",
+   "lang": "en-GB",
+   "reply_lang": "en-GB",
+   "question": "Can I still raise a ticket about my credit, and until when?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-019",
+   "category": "appeal",
+   "intent": [
+    "appeal"
+   ],
+   "expect": {
+    "appeal_open": true,
+    "appeal_deadline": "2026-12-16"
+   },
+   "must_cite": [
+    "C28"
+   ],
+   "allowed_cite": [
+    "C28"
+   ],
+   "ui_locale": "en-GB"
+  },
+  {
+   "id": "M28",
+   "lang": "es-419",
+   "reply_lang": "es-419",
+   "question": "Cambié el presupuesto durante la campaña de prueba. ¿Por qué perdí el derecho al crédito?",
+   "should_refuse": false,
+   "advertiser_id": "ADV-018",
+   "category": "eligibility",
+   "intent": [
+    "eligibility"
+   ],
+   "expect": {
+    "status": "disqualified",
+    "credit_amount": 0
+   },
+   "must_cite": [
+    "C14"
+   ],
+   "allowed_cite": [
+    "C14"
+   ],
+   "ui_locale": "es-419"
+  }
+ ]
+}

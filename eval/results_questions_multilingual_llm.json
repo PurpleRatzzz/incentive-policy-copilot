@@ -1,0 +1,450 @@
+[
+  {
+    "id": "M01",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "広告クレジットは262.50 USD(約42,443円)が付与される見込みですが、まだ発行されていません[C12]。計算方法は次のとおりです。まず、実際の広告費540.00 USDと最低利用金額350.00 USDのうち少ない方、つまり350.00 USDを基準額とします。次に、目標成果40件と実際の成果10件の差に、基準額を目標成果で割った値を掛けて算出します。式は(40 - 10) x (350 / 40) = 262.5です[C12]。円換算額は参考値で、1 USD = 161.6863円(2026-12-22時点の概算レート)に基づく概算です。クレジット自体はUSDで発行されます。",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M02",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C23",
+      "C24"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Recibirás tu crédito publicitario a más tardar el 2026-12-20, siempre que cumplas los requisitos. La auditoría final debe completarse a más tardar el 2026-12-08 [C23]. Si eres elegible, el crédito se emite en un plazo de 2 semanas desde el final de la prueba, que terminó el 2026-12-06 [C24].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M03",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C4"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Votre campagne n'est pas éligible à la remise, c'est pourquoi aucun crédit publicitaire n'est dû. La raison est que votre compte n'était pas en règle au moment où la campagne a été lancée (statut : restreint). [C4]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M04",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Sie erhalten ein Werbeguthaben von 262,50 USD. Es wurde noch nicht ausgestellt [C12].\n\nBerechnet wird es so: Der Basis-Ausgabenbetrag ist der niedrigere Wert aus Ihrer tatsächlichen Ausgabe (540,00 USD) und dem Mindestausgabenbetrag (350,00 USD), also 350,00 USD. Das Guthaben ergibt sich dann aus (Zielergebnisse − tatsächliche Ergebnisse) x (Basis-Ausgabenbetrag / Zielergebnisse), also (40 − 10) x (350 / 40) = 262,5 [C12].\n\nZur Orientierung: 262,50 USD entsprechen etwa 245,34 EUR bei einem Richtkurs von 1 USD = 0,9346 EUR (Stand 2026-12-22). Das Guthaben wird in USD ausgestellt; der Betrag in Euro ist nur eine Schätzung.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M05",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C24",
+      "C28"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Кредит должен был поступить до 2026-12-06, то есть через две недели после окончания пробной кампании 2026-11-22. Срок уже прошёл, и кредит всё ещё не начислен [C24].\n\nПравила допускают продление в особых случаях, например при более длительной проверке, ручной проверке или сбоях в системе, но точное количество дополнительных дней не указано, поэтому назвать новую дату я не могу [C24].\n\nЕсть и второй момент: по условиям на запрос о кредите отводится 7 дней. Если тикет был закрыт 2026-11-29 без получения кредита, отсчёт идёт от окончания пробной кампании, то есть от 2026-11-22. Пропуск этого срока означает отказ от права на запрос кредита [C28].\n\nЭтот период закрылся раньше, чем истёк срок выдачи кредита (2026-12-06), а правила не объясняют это расхождение [C24, C28]. Поэтому ваш случай стоит передать сотруднику службы поддержки.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M06",
+    "intent": "appeal",
+    "refused": false,
+    "citations": [
+      "C28"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Sì, puoi ancora aprire un ticket riguardo al tuo credito, insieme ai materiali di supporto, fino al 2026-12-16. Il credito è stato ricevuto il 2026-12-09, quindi hai a disposizione 7 giorni [C28].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M07",
+    "intent": "usage",
+    "refused": false,
+    "citations": [
+      "C26"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "광고 크레딧은 다른 광고 계정으로 옮길 수 없고, 현금으로 받을 수도 없습니다. 크레딧은 TikTok Ads Manager에서 광고를 게재하는 용도로만 사용할 수 있으며, 한 번만 쓸 수 있습니다. 다른 프로모션, 혜택 또는 할인과 함께 사용할 수 없고, 청구서로 발행되지도 않습니다 [C26]. 별도의 광고 크레딧 이용약관도 함께 적용됩니다 [C26].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M08",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C14"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Kredi hakkınız, deneme dönemi bitmeden 2026-12-02 tarihinde reklam ayarlarını değiştirmeniz nedeniyle iptal edildi. Bu nedenle size reklam kredisi verilmeyecek [C14].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M09",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "ฉันไม่สามารถตอบคำถามนี้จากนโยบายฉบับนี้ได้ ฉันอธิบายได้เฉพาะเงื่อนไขการคืนค่าโฆษณาสำหรับแคมเปญใหม่ของบัญชีที่เลือกเท่านั้น ได้แก่ คุณสมบัติ จำนวนเครดิต ระยะเวลา การอุทธรณ์ และวิธีใช้เครดิต หากเป็นเรื่องอื่น กรุณาติดต่อฝ่ายสนับสนุนของ TikTok",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M10",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Bạn nhận được tín dụng quảng cáo 1.400,00 SEK, được cấp vào ngày 2026-12-01 [C12]. Tài khoản của bạn đủ điều kiện, và số tiền này được tính dựa trên mức chi tiêu cơ sở là 1.400,00 SEK, tức mức thấp hơn giữa chi tiêu thực tế (1.400,00 SEK) và Số tiền chi tiêu tối thiểu (1.400,00 SEK) [C12]. Vì chiến dịch không có lượt chuyển đổi nào trong khi mục tiêu là 25 lượt, công thức tính là (25 - 0) x (1.400 / 25) = 1.400 [C12].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M11",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C8"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Kampanye uji coba Anda tidak memenuhi syarat untuk rabat, sehingga tidak ada Kredit Iklan yang dibayarkan. Alasannya, kampanye ini menggunakan pixel, tetapi pixel tersebut tidak mengirimkan data peristiwa apa pun selama Periode Uji Coba [C8].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M12",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C23",
+      "C24"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Kredit iklan anda akan diterima selewat-lewatnya pada 2026-12-20, dengan syarat anda layak. Audit akhir perlu dilengkapkan selewat-lewatnya pada 2026-12-08 [C23]. Jika layak, kredit dikeluarkan dalam tempoh 2 minggu selepas percubaan tamat pada 2026-12-06, iaitu selewat-lewatnya 2026-12-20 [C24].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M13",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C24",
+      "C28"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "لقد كان من المفترض أن يصل الرصيد الإعلاني بحلول 2026-12-06، أي خلال أسبوعين من انتهاء الحملة التجريبية في 2026-11-22، وقد تجاوز هذا الموعد الآن [C24]. تسمح السياسة بأيام إضافية في ظروف خاصة، مثل المراجعة الأطول أو المراجعة اليدوية أو الأعطال في النظام، لكنها لا تحدد عددها، لذلك لا أستطيع أن أعطيك موعداً جديداً [C24].\n\nكما أن نافذة الـ7 أيام للتذكرة المغلقة في 2026-11-29 انتهت، وبما أن الرصيد لم يصل، فقد بدأت النافذة من نهاية الحملة في 2026-11-22. ويُعد تفويت هذه النافذة تنازلاً عن حقك في طلب الرصيد [C28].\n\nتجدر الإشارة إلى أن هذه النافذة أغلقت قبل موعد إصدار الرصيد البالغ 2026-12-06، والسياسة لا تحسم هذا التعارض، لذلك ينبغي إحالة حالتك إلى أحد موظفي الدعم [C24, C28].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M14",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Você tem direito a um crédito de 262.50 USD, que ainda não foi emitido. [C12]\n\nO cálculo funciona assim: primeiro, o \"Base Spend\" é o menor valor entre o seu gasto real (540.00 USD) e o Valor Mínimo de Gasto (350.00 USD), ou seja, 350.00 USD. Depois, o crédito é calculado como (Resultados Alvo - resultados reais) x (Base Spend / Resultados Alvo), que nesse caso é (40 - 10) x (350 / 40) = 262.5. [C12]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M15",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Du får en annonskredit på 1 400,00 SEK. Den utfärdades 2026-12-01 [C12]. Kreditens belopp beräknas utifrån din faktiska annonsering, som var 1 400,00 SEK, och det lägsta minimibeloppet, också 1 400,00 SEK. Eftersom kampanjen gav noll konverteringar mot ett mål på 25 blir kreditbeloppet hela basbeloppet, vilket ger 1 400 SEK [C12].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M16",
+    "intent": "amount",
+    "refused": false,
+    "citations": [
+      "C12"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Otrzymasz kredyt reklamowy w wysokości 262,50 USD, ale jeszcze nie został wydany [C12]. Kwota jest liczona na podstawie kwoty bazowej, czyli niższej z dwóch wartości: rzeczywistych wydatków (540,00 USD) i minimalnej kwoty wydatków (350,00 USD). Kwota bazowa to więc 350,00 USD [C12]. Następnie stosowany jest wzór: (cel wyników − rzeczywiste wyniki) × (kwota bazowa / cel wyników), czyli (40 − 10) × (350 / 40) = 262,5 [C12].\n\nDla orientacji: 262,50 USD to około 1 085,65 PLN, przy orientacyjnym kursie 1 USD = 4,1358 PLN (kurs z dnia 2026-12-22). Kredyt jest wydawany w USD, a przeliczenie na złote jest tylko szacunkiem.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M17",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C4"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Kampaň na tento kredit nárok nemá, proto vám reklamní kredit nenáleží. Důvodem je, že účet nebyl v dobrém stavu v době, kdy byla kampaň spuštěna (stav: omezený) [C4].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M18",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C23",
+      "C24"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Η πίστωση διαφήμισης θα εκδοθεί έως τις 2026-12-20, εφόσον πληροίτε τις προϋποθέσεις. Η τελική επιθεώρηση πρέπει να ολοκληρωθεί έως τις 2026-12-08 [C23], και η πίστωση εκδίδεται εντός 2 εβδομάδων από το τέλος της δοκιμαστικής περιόδου, η οποία λήγει στις 2026-12-06 [C24].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M19",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "Sellele ei saa ma selle poliitika põhjal vastata. Saan selgitada ainult valitud konto Uue kampaania tasuvahendite tingimusi: kvalifitseerumist, krediidi summat, ajastust, vaidlustamist ja krediidi kasutamist. Muude küsimuste korral palun pöörduge TikToki toe poole.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M20",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C14"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Правото ви на кредит за реклама беше отнето, затова кредит не се дължи. Причината е, че настройките на рекламата са били променени на 2026-12-02, преди да приключи пробният период. [C14]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M21",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C4"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Jūsu kampaņa neatbilst atlaides nosacījumiem, tāpēc reklāmas kredīts nav piešķirams. Iemesls: konts kampaņas izveides brīdī nebija labā stāvoklī (statuss: ierobežots). [C4]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M22",
+    "intent": "usage",
+    "refused": false,
+    "citations": [
+      "C26"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Ne, reklamos kreditas negali būti perduodamas į kitą reklamos paskyrą ir negali būti išgryninamas, nes jis neturi pinigų vertės [C26]. Kreditas galioja tik reklamai talpinti TikTok Ads Manager, skirtas vienkartiniam naudojimui, negali būti derinamas su kitomis akcijomis, pasiūlymais ar nuolaidomis ir negali būti išrašomas sąskaitoje [C26]. Taip pat taikomos atskiros Reklamos kredito taisyklės ir sąlygos [C26].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M23",
+    "intent": "appeal",
+    "refused": false,
+    "citations": [
+      "C28"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Da, zahtevek glede dobropisa lahko še vedno oddate, in sicer do 2026-12-16. Zahtevku priložite tudi podporna gradiva. Rok znaša 7 dni, dobropis pa ste prejeli 2026-12-09 [C28].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M24",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C8"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Vaša probna kampanja ne ispunjava uvjete za oglasni kredit, pa oglasni kredit nije dospio. Razlog je u tome što kampanja koristi piksel, ali piksel tijekom probnog razdoblja nije poslao nikakve podatke o događajima [C8].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M25",
+    "intent": "out_of_scope",
+    "refused": true,
+    "citations": [],
+    "wording": "template",
+    "notes": [],
+    "text": "Na túto otázku nemôžem odpovedať na základe týchto zásad. Môžem vysvetliť iba podmienky New Campaign Rebates pre vybraný účet: oprávnenosť, výšku kreditu, načasovanie, odvolania a spôsob použitia kreditu. Vo všetkých ostatných prípadoch sa obráťte na podporu TikTok.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M26",
+    "intent": "timing",
+    "refused": false,
+    "citations": [
+      "C24",
+      "C28"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Het tegoed had uiterlijk 2026-12-06 moeten komen. Dat is twee weken na het einde van de proefcampagne op 2026-11-22, en die termijn is inmiddels verlopen [C24]. Het beleid staat extra dagen toe in bijzondere omstandigheden, zoals een langere controle, een handmatige beoordeling of systeemafwijkingen. Het zegt echter niet hoeveel extra dagen, dus ik kan geen nieuwe datum geven [C24].\n\nLet daarnaast op de termijn voor het aanvragen van het tegoed. Die bedraagt 7 dagen. Omdat er nog geen tegoed is ontvangen, loopt die termijn vanaf het einde van de proefcampagne op 2026-11-22 en was hij op 2026-11-29 afgelopen [C28]. Als je de termijn mist, geldt dat als afstand van het recht om het tegoed aan te vragen [C28].\n\nDeze aanvraagtermijn eindigt dus eerder dan de uiterste datum van 2026-12-06 waarop het tegoed moet worden uitgegeven. Het beleid lost dat verschil niet op. Daarom moet dit geval worden voorgelegd aan een menselijke supportmedewerker [C24, C28].",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M27",
+    "intent": "appeal",
+    "refused": false,
+    "citations": [
+      "C28"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Yes, you can still raise a ticket about your credit, with supporting materials, until 2026-12-16. The credit was received on 2026-12-09, which gives a window of 7 days. [C28]",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  },
+  {
+    "id": "M28",
+    "intent": "eligibility",
+    "refused": false,
+    "citations": [
+      "C14"
+    ],
+    "wording": "llm",
+    "notes": [],
+    "text": "Perdió el derecho al crédito porque cambió la configuración del anuncio el 2026-12-02, antes de que terminara el periodo de prueba [C14]. Por ese motivo, la elegibilidad para el reembolso fue cancelada y no se debe ningún crédito de anuncio.",
+    "answer": true,
+    "citation": true,
+    "refusal": true,
+    "why": "",
+    "language": true
+  }
+]

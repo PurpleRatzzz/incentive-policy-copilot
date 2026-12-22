@@ -1,0 +1,41 @@
+{
+  "note": "Indicative reference rates for DISPLAY ONLY. Credits are issued and settled in the account currency; converted figures are approximations and are never used in eligibility or amount calculations.",
+  "source": "https://open.er-api.com/v6/latest/USD",
+  "attribution": "Rates By Exchange Rate API (https://www.exchangerate-api.com)",
+  "retrieved": "2026-12-22",
+  "rates_as_of": "Tue, 22 Dec 2026 00:02:31 +0000",
+  "base": "USD",
+  "zero_decimal": [
+    "JPY",
+    "KRW",
+    "VND",
+    "IDR"
+  ],
+  "units_per_usd": {
+    "USD": 1,
+    "GBP": 0.782516,
+    "EUR": 0.934632,
+    "JPY": 161.686261,
+    "BRL": 5.674338,
+    "AUD": 1.541426,
+    "SGD": 1.301263,
+    "MXN": 19.968167,
+    "CAD": 1.438659,
+    "KRW": 1333.076404,
+    "IDR": 18406.25157,
+    "PHP": 64.249196,
+    "THB": 34.170915,
+    "NZD": 1.862517,
+    "VND": 26082.433176,
+    "SEK": 10.504915,
+    "AED": 3.6725,
+    "TRY": 51.46966,
+    "INR": 92.496665,
+    "CNY": 6.71205,
+    "MYR": 4.18706,
+    "PLN": 4.135826,
+    "CZK": 22.866194,
+    "RUB": 83.054605,
+    "SAR": 3.75
+  }
+}

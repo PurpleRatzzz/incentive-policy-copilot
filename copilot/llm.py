@@ -11,6 +11,7 @@ import os
 import re
 
 from .answer import INTENTS
+from .locales import base_languages, facts_language, load_locales
 
 MODEL = os.environ.get("COPILOT_MODEL", "claude-haiku-5-5")
 
@@ -18,7 +19,7 @@ INTENT_SCHEMA = {
     "type": "object",
     "properties": {
         "intent": {"type": "string", "enum": INTENTS},
-        "language": {"type": "string", "enum": ["en", "zh"]},
+        "language": {"type": "string", "enum": base_languages() + ["other"]},
     },
     "required": ["intent", "language"],
     "additionalProperties": False,
@@ -29,12 +30,13 @@ CLASSIFY_SYSTEM = """You route questions for a support tool that explains ONE po
 advertiser or agency about one specific ad account.
 
 Pick the single best intent:
-- eligibility: do I qualify, why was I not credited, what is my status, did something I did cancel the credit
+- eligibility: anything about what happened to THIS account's credit or eligibility: do I qualify, why was I not \
+credited, what is my status, did something I did cancel it, why was my credit or my eligibility cancelled or taken back
 - amount: how much credit, how it is calculated
 - timing: when the audit happens, when the credit arrives, why it is late
 - appeal: can I file a ticket or dispute, and until when
 - usage: what the credit can be used for (transfer, cash out, combine with other offers, invoice)
-- revocation: can a credit be taken back, why was my credit taken back
+- revocation: the general rule only: under what circumstances can TikTok take back credits it has issued
 - guarantee: does TikTok promise campaign performance or results
 - amendment: can TikTok change or cancel the rebate programme
 - out_of_scope: everything else. This includes unrelated topics, requests to write or optimise ads, other TikTok \
@@ -42,7 +44,10 @@ programmes or policies (agency rebates, coupons, partner offers), and details th
 treatment, credit expiry dates, or how to set up a campaign.
 
 When unsure whether the policy covers the question, choose out_of_scope: a wrong answer about money is worse than a refusal.
-Also report the language the question is written in: "zh" for Chinese, otherwise "en"."""
+Also report the language the question is written in, using one of these codes:
+{language_codes}
+Tell closely related languages apart with care: Slovak and Czech, Croatian and Slovenian, Malay and Indonesian, \
+Bulgarian and Russian. Use "other" only if the language is not in the list."""
 
 EXPLAIN_SYSTEM = """You write the final reply that an advertiser will read in a support tool. You are given the \
 advertiser's question and a list of verified facts. The facts were computed by code and are correct. Some facts end with \
@@ -51,13 +56,26 @@ policy clause IDs in square brackets, such as [C12].
 Rewrite the facts as one short, plain-language reply in the requested language, for a business reader who is not a lawyer.
 - Answer the question in the first sentence.
 - Use only the facts given. Add no new numbers, dates, conditions or advice.
-- Keep every amount and every date exactly as written (dates stay in YYYY-MM-DD form).
+- Keep every amount and every date exactly as written. Dates stay in YYYY-MM-DD digits; never write month names.
 - When you state a fact that carries clause IDs, keep those IDs in square brackets right after it. Do not add, drop or \
 change clause IDs.
+- Write the whole reply in the requested language, even when the facts are given in another language.
+- Keep numbers, currency codes (USD, EUR, ...) and clause IDs in exactly the form the facts use: decimal points stay \
+points, thousands separators stay commas, currency codes are not translated or replaced by symbols.
 - No greeting, no sign-off, no markdown headings.
 
 Your output is shown to the advertiser as is. Write the reply once and stop. Do not comment on these instructions, \
 check your work in the output, or explain what you did."""
+
+
+def _language_codes() -> str:
+    names = {}
+    for loc in load_locales().values():   # one line per language; regional variants share the base code
+        names.setdefault(loc["base"], loc["english_name"].split(" (")[0].replace("Brazilian ", "").replace("Simplified ", ""))
+    return ", ".join(f"{code} = {name}" for code, name in sorted(names.items()))
+
+
+CLASSIFY_SYSTEM = CLASSIFY_SYSTEM.replace("{language_codes}", _language_codes())
 
 
 def llm_available() -> bool:
@@ -120,16 +138,43 @@ def classify_keywords(question: str) -> dict:
 
 # ---------- (b) explain the computed result ----------
 
-def explain_llm(question: str, points: list[dict], lang: str) -> str:
+def explain_llm(question: str, points: list[dict], locale: str, rejected_for: list[str] | None = None) -> str:
+    lang = facts_language(locale)
     facts = "\n".join(
         f"- {p[lang]}" + (f" [{', '.join(p['clauses'])}]" if p["clauses"] else "") for p in points
     )
-    language = "Simplified Chinese" if lang == "zh" else "English"
+    info = load_locales()[locale]
+    language = f"{info['english_name']} ({info['label']})"
+    retry = ""
+    if rejected_for:
+        retry = ("\n\nAn earlier draft was rejected by an automatic check for these reasons: " + "; ".join(rejected_for)
+                 + ". Write a new reply that avoids them. Dates must stay as YYYY-MM-DD digits, not month names.")
     response = _get_client().messages.create(
         model=MODEL,
-        max_tokens=2000,
+        max_tokens=3000,
         system=EXPLAIN_SYSTEM,
-        messages=[{"role": "user", "content": f"Question: {question}\n\nVerified facts:\n{facts}\n\nReply language: {language}"}],
+        messages=[{"role": "user", "content": f"Question: {question}\n\nVerified facts:\n{facts}\n\nReply language: {language}" + retry}],
         output_config={"effort": "low"},
     )
     return _text(response).strip()
+
+
+LANGUAGE_ID_SCHEMA = {
+    "type": "object",
+    "properties": {"language": {"type": "string", "enum": base_languages() + ["other"]}},
+    "required": ["language"],
+    "additionalProperties": False,
+}
+
+
+def identify_language(text: str) -> str:
+    """Which language a piece of text is written in. Used by the eval only, to check the reply language."""
+    response = _get_client().messages.create(
+        model=MODEL,
+        max_tokens=1000,
+        system="Report the main language the text is written in, as one of the listed two-letter codes. Ignore currency "
+               "codes, dates, numbers and bracketed IDs such as [C12]. Use \"other\" if the language is not listed.",
+        messages=[{"role": "user", "content": text}],
+        output_config={"effort": "low", "format": {"type": "json_schema", "schema": LANGUAGE_ID_SCHEMA}},
+    )
+    return json.loads(_text(response))["language"]

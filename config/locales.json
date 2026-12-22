@@ -1,0 +1,276 @@
+{
+  "note": "The 30 language options of the TikTok Business Help Center language switcher, read from the policy page on 2026-12-22, in the order the page lists them. `currency` is this project's default display currency for the locale (an assumption, not from TikTok).",
+  "source_url": "https://ads.tiktok.com/help/article/terms-of-use-website-conversions-campaign-rebate?lang=en",
+  "locales": [
+    {
+      "code": "zh",
+      "label": "中文（简体）",
+      "english_name": "Simplified Chinese",
+      "base": "zh",
+      "rtl": false,
+      "script": "han",
+      "currency": "CNY"
+    },
+    {
+      "code": "ja",
+      "label": "日本語",
+      "english_name": "Japanese",
+      "base": "ja",
+      "rtl": false,
+      "script": "kana",
+      "currency": "JPY"
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "english_name": "English",
+      "base": "en",
+      "rtl": false,
+      "script": "latin",
+      "currency": "USD"
+    },
+    {
+      "code": "es",
+      "label": "Español",
+      "english_name": "Spanish (Spain)",
+      "base": "es",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "fr",
+      "label": "Français",
+      "english_name": "French",
+      "base": "fr",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "de",
+      "label": "Deutsch",
+      "english_name": "German",
+      "base": "de",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "ru",
+      "label": "Pусский",
+      "english_name": "Russian",
+      "base": "ru",
+      "rtl": false,
+      "script": "cyrillic",
+      "currency": "RUB"
+    },
+    {
+      "code": "it",
+      "label": "Italiano",
+      "english_name": "Italian",
+      "base": "it",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "ko",
+      "label": "한국어",
+      "english_name": "Korean",
+      "base": "ko",
+      "rtl": false,
+      "script": "hangul",
+      "currency": "KRW"
+    },
+    {
+      "code": "tr",
+      "label": "Türkçe",
+      "english_name": "Turkish",
+      "base": "tr",
+      "rtl": false,
+      "script": "latin",
+      "currency": "TRY"
+    },
+    {
+      "code": "th",
+      "label": "ภาษาไทย",
+      "english_name": "Thai",
+      "base": "th",
+      "rtl": false,
+      "script": "thai",
+      "currency": "THB"
+    },
+    {
+      "code": "vi",
+      "label": "Tiếng Việt",
+      "english_name": "Vietnamese",
+      "base": "vi",
+      "rtl": false,
+      "script": "latin",
+      "currency": "VND"
+    },
+    {
+      "code": "id",
+      "label": "Bahasa Indonesia",
+      "english_name": "Indonesian",
+      "base": "id",
+      "rtl": false,
+      "script": "latin",
+      "currency": "IDR"
+    },
+    {
+      "code": "ms",
+      "label": "Bahasa Melayu",
+      "english_name": "Malay",
+      "base": "ms",
+      "rtl": false,
+      "script": "latin",
+      "currency": "MYR"
+    },
+    {
+      "code": "ar",
+      "label": "العربية",
+      "english_name": "Arabic",
+      "base": "ar",
+      "rtl": true,
+      "script": "arabic",
+      "currency": "AED"
+    },
+    {
+      "code": "pt",
+      "label": "Português (Brasil)",
+      "english_name": "Brazilian Portuguese",
+      "base": "pt",
+      "rtl": false,
+      "script": "latin",
+      "currency": "BRL"
+    },
+    {
+      "code": "sv",
+      "label": "Svenska",
+      "english_name": "Swedish",
+      "base": "sv",
+      "rtl": false,
+      "script": "latin",
+      "currency": "SEK"
+    },
+    {
+      "code": "pl",
+      "label": "Polski",
+      "english_name": "Polish",
+      "base": "pl",
+      "rtl": false,
+      "script": "latin",
+      "currency": "PLN"
+    },
+    {
+      "code": "cs",
+      "label": "Čeština",
+      "english_name": "Czech",
+      "base": "cs",
+      "rtl": false,
+      "script": "latin",
+      "currency": "CZK"
+    },
+    {
+      "code": "el",
+      "label": "Ελληνικά",
+      "english_name": "Greek",
+      "base": "el",
+      "rtl": false,
+      "script": "greek",
+      "currency": "EUR"
+    },
+    {
+      "code": "et",
+      "label": "Eesti",
+      "english_name": "Estonian",
+      "base": "et",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "bg",
+      "label": "Български",
+      "english_name": "Bulgarian",
+      "base": "bg",
+      "rtl": false,
+      "script": "cyrillic",
+      "currency": "EUR"
+    },
+    {
+      "code": "lv",
+      "label": "Latviešu",
+      "english_name": "Latvian",
+      "base": "lv",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "lt",
+      "label": "Lietuvių",
+      "english_name": "Lithuanian",
+      "base": "lt",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "sl",
+      "label": "Slovenščina",
+      "english_name": "Slovenian",
+      "base": "sl",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "hr",
+      "label": "Hrvatski",
+      "english_name": "Croatian",
+      "base": "hr",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "sk",
+      "label": "Slovenčina",
+      "english_name": "Slovak",
+      "base": "sk",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "nl",
+      "label": "Nederlands",
+      "english_name": "Dutch",
+      "base": "nl",
+      "rtl": false,
+      "script": "latin",
+      "currency": "EUR"
+    },
+    {
+      "code": "en-GB",
+      "label": "English (UK)",
+      "english_name": "British English",
+      "base": "en",
+      "rtl": false,
+      "script": "latin",
+      "currency": "GBP"
+    },
+    {
+      "code": "es-419",
+      "label": "Español (Latinoamérica)",
+      "english_name": "Latin American Spanish",
+      "base": "es",
+      "rtl": false,
+      "script": "latin",
+      "currency": "MXN"
+    }
+  ]
+}

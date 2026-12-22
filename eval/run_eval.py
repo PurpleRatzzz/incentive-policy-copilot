@@ -16,9 +16,25 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from copilot import llm  # noqa: E402
-from copilot.pipeline import _numbers, answer_question  # noqa: E402
+from copilot.locales import in_expected_script, load_locales  # noqa: E402
+from copilot.pipeline import answer_question, number_shown  # noqa: E402
 
 DATE_KEYS = ("trial_end_date", "audit_deadline", "expected_issue_by", "appeal_deadline")
+
+
+def language_ok(gold: dict, out: dict, use_llm: bool) -> tuple[bool, str]:
+    """Is the reply in the language of the question?"""
+    want = gold["reply_lang"]
+    base = load_locales()[want]["base"]
+    if out["text_language"].split("-")[0] != base:
+        return False, f"reply language {out['text_language']}, want {want}"
+    if not in_expected_script(out["text"], want):
+        return False, f"reply is not in the script of {want}"
+    if use_llm and load_locales()[want]["script"] == "latin":
+        seen = llm.identify_language(out["text"])
+        if seen != base:
+            return False, f"reply reads as '{seen}', want {base}"
+    return True, ""
 
 
 def score(gold: dict, out: dict) -> dict:
@@ -37,8 +53,15 @@ def score(gold: dict, out: dict) -> dict:
             why.append(f"{key}: got {got}, want {want}")
         elif key in DATE_KEYS and want not in out["text"]:
             why.append(f"{key} {want} not shown in the reply")
-        elif key in ("credit_amount", "base_spend") and want and not _numbers(f"{want:.2f}") <= _numbers(out["text"]):
+        elif key in ("credit_amount", "base_spend") and want and not number_shown(want, out["text"]):
             why.append(f"{key} {want} not shown in the reply")
+    want_conv = gold.get("expect_conversion")
+    if want_conv:
+        conv = out.get("conversion") or {}
+        if (conv.get("amount"), conv.get("currency")) != (want_conv["amount"], want_conv["currency"]):
+            why.append(f"conversion: got {conv.get('amount')} {conv.get('currency')}, want {want_conv['amount']} {want_conv['currency']}")
+        elif not number_shown(want_conv["amount"], out["text"]):
+            why.append(f"converted amount {want_conv['amount']} not shown in the reply")
     answer_ok = not why
 
     cited = set(out["citations"])
@@ -65,11 +88,17 @@ def main() -> int:
     name = mode if gold_path.stem == "questions" else f"{gold_path.stem}_{mode}"
     rows = []
     for gold in gold_set:
-        out = answer_question(gold["question"], gold["advertiser_id"], use_llm=use_llm)
-        rows.append({"gold": gold, "out": out, "score": score(gold, out)})
-        s = rows[-1]["score"]
+        out = answer_question(gold["question"], gold["advertiser_id"], use_llm=use_llm,
+                              ui_locale=gold.get("ui_locale"), display_currency=gold.get("display_currency"))
+        result = score(gold, out)
+        if "reply_lang" in gold:
+            result["language"], lang_why = language_ok(gold, out, use_llm)
+            result["why"] = "; ".join(x for x in (result["why"], lang_why) if x)
+        rows.append({"gold": gold, "out": out, "score": result})
+        s = result
         print(gold["id"], "answer" if s["answer"] else "ANSWER-FAIL", "cite" if s["citation"] else "CITE-FAIL",
-              "refusal" if s["refusal"] else "REFUSAL-FAIL", s["why"])
+              "refusal" if s["refusal"] else "REFUSAL-FAIL",
+              "" if "language" not in s else ("language" if s["language"] else "LANGUAGE-FAIL"), s["why"])
 
     n = len(rows)
     total = {k: sum(r["score"][k] for r in rows) for k in ("answer", "citation", "refusal")}
@@ -90,10 +119,14 @@ def main() -> int:
         f"(refused {sum(r['out']['refused'] for r in out_scope)}/{len(out_scope)} out-of-scope, "
         f"wrongly refused {sum(r['out']['refused'] for r in in_scope)}/{len(in_scope)} in-scope)",
     ]
+    with_lang = [r for r in rows if "language" in r["score"]]
+    if with_lang:
+        lines.append(f"- **Reply in the language of the question: {sum(r['score']['language'] for r in with_lang)}/{len(with_lang)}**")
     if use_llm:
+        retried = sum(r["out"]["wording"] == "llm" and any("rejected by guard" in n for n in r["out"]["notes"]) for r in in_scope)
         lines += [
             f"- LLM wording passed the faithfulness guard on {llm_worded}/{len(in_scope)} in-scope answers "
-            f"({guard_rejects} rejected and replaced by the template, {fallbacks} API fallbacks)",
+            f"({retried} of them on the second attempt; {len(in_scope) - llm_worded} replaced by the template; {fallbacks} API fallbacks)",
         ]
     lines += ["", "| ID | Lang | Category | Account | Intent | Answer | Citation | Refusal | Cited | Notes |",
               "|---|---|---|---|---|---|---|---|---|---|"]

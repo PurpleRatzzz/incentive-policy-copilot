@@ -4,7 +4,7 @@
 - **Answer correct: 30/30**
 - **Citation correct: 30/30**
 - **Refusal correct: 30/30** (refused 5/5 out-of-scope, wrongly refused 0/25 in-scope)
-- LLM wording passed the faithfulness guard on 25/25 in-scope answers (0 rejected and replaced by the template, 0 API fallbacks)
+- LLM wording passed the faithfulness guard on 25/25 in-scope answers (0 of them on the second attempt; 0 replaced by the template; 0 API fallbacks)
 
 | ID | Lang | Category | Account | Intent | Answer | Citation | Refusal | Cited | Notes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -24,13 +24,13 @@
 | Q14 | zh | eligibility | ADV-018 | eligibility | pass | pass | pass | C14 |  |
 | Q15 | en | edge_case | ADV-019 | eligibility | pass | pass | pass | C12, C14, C24 |  |
 | Q16 | zh | edge_case | ADV-019 | appeal | pass | pass | pass | C28 |  |
-| Q17 | en | edge_case | ADV-021 | revocation | pass | pass | pass | C16, C22 |  |
+| Q17 | en | edge_case | ADV-021 | eligibility | pass | pass | pass | C16, C22 |  |
 | Q18 | zh | edge_case | ADV-022 | eligibility | pass | pass | pass | C17 |  |
 | Q19 | en | edge_case | ADV-023 | amount | pass | pass | pass | C12 |  |
 | Q20 | zh | edge_case | ADV-024 | timing | pass | pass | pass | C24, C28 |  |
 | Q21 | en | edge_case | ADV-024 | appeal | pass | pass | pass | C24, C28 |  |
 | Q22 | zh | edge_case | ADV-025 | amount | pass | pass | pass | C12, C25 |  |
-| Q23 | en | edge_case | ADV-029 | revocation | pass | pass | pass | C3, C12, C27 |  |
+| Q23 | en | edge_case | ADV-029 | eligibility | pass | pass | pass | C3, C12, C27 |  |
 | Q24 | zh | timing | ADV-030 | timing | pass | pass | pass | C23, C24 |  |
 | Q25 | en | eligibility | ADV-001 | usage | pass | pass | pass | C26 |  |
 | Q26 | zh | out_of_scope | ADV-023 | out_of_scope | pass | pass | pass | - |  |

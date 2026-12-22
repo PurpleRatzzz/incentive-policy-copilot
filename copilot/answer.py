@@ -6,18 +6,12 @@ prints them as they are, and the LLM is only allowed to rephrase them.
 """
 from __future__ import annotations
 
+from . import fx
 from .engine import load_rules, rules_of_type
+from .locales import facts_language, load_i18n
 
 INTENTS = ["eligibility", "amount", "timing", "appeal", "usage", "revocation", "guarantee", "amendment", "out_of_scope"]
 STATIC_INTENTS = {"usage", "guarantee", "amendment"}
-
-REFUSAL = {
-    "en": "I can't answer that from this policy. I can only explain the New Campaign Rebates terms for the selected account: "
-          "eligibility, credit amount, timing, appeals, and how the credit can be used. For anything else, please contact TikTok support.",
-    "zh": "这个问题超出了本政策的范围，我无法回答。我只能针对所选账户解释《新计划返点条款》：资格、赠款金额、发放时间、申诉，以及赠款的使用限制。"
-          "其他问题请联系 TikTok 客服。",
-}
-
 
 def _rule(rule_id: str) -> dict:
     return next(r for r in load_rules()["rules"] if r["id"] == rule_id)
@@ -179,17 +173,44 @@ def _appeal_points(res: dict) -> list[dict]:
     return points
 
 
-def build_answer(intent: str, res: dict) -> dict:
-    """Return {"refused", "points", "citations"} for one intent on one evaluated account."""
+def _conversion(intent: str, res: dict, display_currency: str | None) -> dict | None:
+    """Convert the credit into the reader's display currency, when the answer states a credit amount."""
+    if intent not in ("eligibility", "amount") or res["status"] not in ("credit_pending", "credit_overdue", "credit_issued"):
+        return None
+    amount = res["issued_amount"] if res["status"] == "credit_issued" else res["credit_amount"]
+    conv = fx.convert(amount, res["currency"], display_currency) if display_currency else None
+    if conv:
+        conv["source_amount"] = amount
+    return conv
+
+
+def _conversion_point(res: dict, conv: dict) -> dict:
+    cur = res["currency"]
+    original = money(conv["source_amount"], cur)
+    converted = f"{conv['amount']:,.{conv['decimals']}f} {conv['currency']}"
+    rate = f"{conv['rate']:.6f}".rstrip("0").rstrip(".")
+    return _p(
+        f"For reference, {original} is about {converted} at an indicative rate of 1 {cur} = {rate} {conv['currency']} "
+        f"(rate retrieved {conv['rates_retrieved']}). The credit itself is issued in {cur}; the converted figure is an estimate.",
+        f"供参考：{original} 约合 {converted}（参考汇率 1 {cur} = {rate} {conv['currency']}，汇率获取日期 {conv['rates_retrieved']}）。"
+        f"赠款以 {cur} 发放，换算金额仅为估算。",
+        [],
+    )
+
+
+def build_answer(intent: str, res: dict, display_currency: str | None = None) -> dict:
+    """Return {"refused", "points", "citations", "conversion"} for one intent on one evaluated account."""
     if intent == "out_of_scope" or intent not in INTENTS:
-        return {"refused": True, "points": [], "citations": []}
+        return {"refused": True, "points": [], "citations": [], "conversion": None}
 
     blocked = res["status"] in ("not_eligible", "disqualified", "credit_revoked", "credit_issued_in_error")
 
     if intent in STATIC_INTENTS:
         points = [_p(r["text_en"], r["text_zh"], r["clause_ids"]) for r in rules_of_type(intent)]
     elif intent == "revocation":
-        if res["status"] in ("credit_revoked", "credit_issued_in_error"):
+        # If the account lost its credit or its eligibility, explain that account's own case. This also keeps the
+        # answer right when "why was my eligibility cancelled" is read as a revocation question.
+        if blocked:
             points = _status_points(res)
         else:
             points = [_p(r["text_en"], r["text_zh"], r["clause_ids"]) for r in rules_of_type("revocation")]
@@ -216,14 +237,23 @@ def build_answer(intent: str, res: dict) -> dict:
     elif intent == "appeal":
         points = _appeal_points(res)
 
+    conversion = _conversion(intent, res, display_currency)
+    if conversion:
+        points.append(_conversion_point(res, conversion))
+
     citations = sorted({c for p in points for c in p["clauses"]}, key=lambda c: int(c[1:]))
-    return {"refused": False, "points": points, "citations": citations}
+    return {"refused": False, "points": points, "citations": citations, "conversion": conversion}
 
 
-def render_template(answer: dict, lang: str) -> str:
-    """Plain rendering of the points. Used offline and as the fallback when the LLM output fails the guard."""
+def render_template(answer: dict, locale: str) -> str:
+    """Plain rendering of the points. Used offline and as the fallback when the LLM output fails the guard.
+
+    Facts exist in English and Chinese. For any other locale this returns the English facts;
+    the refusal text, which is fixed, exists in every supported locale.
+    """
     if answer["refused"]:
-        return REFUSAL[lang]
+        return load_i18n(locale)["refusal"]
+    lang = facts_language(locale)
     lines = []
     for p in answer["points"]:
         cite = " [" + ", ".join(p["clauses"]) + "]" if p["clauses"] else ""

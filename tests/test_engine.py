@@ -6,7 +6,9 @@ import pytest
 
 from copilot.answer import build_answer
 from copilot.engine import add_business_days, evaluate, get_advertiser, load_clauses, load_rules
-from copilot.pipeline import answer_question, guard
+from copilot import fx
+from copilot.locales import disambiguate, load_i18n, load_locales, resolve_locale
+from copilot.pipeline import answer_question, guard, number_shown
 
 
 def ev(advertiser_id, as_of=None):
@@ -135,3 +137,58 @@ def test_guard_rejects_model_self_talk():
     en = "You were not credited because the account was not in good standing when the campaign was placed (status: restricted) [C4]."
     assert guard(en, build_answer("eligibility", ev("ADV-006")), "en") == []
     assert guard(en + " Let me check the citation again.", answer, "en")
+
+
+# ---------- languages and currency ----------
+
+def test_thirty_locales_each_with_interface_text_and_a_refusal():
+    locales = load_locales()
+    assert len(locales) == 30
+    english = load_i18n("en")
+    for code in locales:
+        text = load_i18n(code)
+        assert set(text["ui"]) == set(english["ui"]) and text["refusal"], code
+        assert set(text["scenarios"]) == set(english["scenarios"]), code
+
+
+def test_reply_locale_follows_the_question_and_keeps_the_page_variant():
+    assert resolve_locale("es", "es-419") == "es-419"   # page already in a variant of the detected language
+    assert resolve_locale("es", "de") == "es"
+    assert resolve_locale("other") == "en" and resolve_locale("hi") == "en"
+
+
+def test_guard_accepts_local_number_formats_but_not_new_numbers():
+    answer = build_answer("amount", ev("ADV-023"))          # 1,400.00 SEK
+    reply = "Du fick 1 400,00 SEK, utfärdat 2026-12-01 [C12]. (25 - 0) x (1400 / 25) = 1.400"
+    assert guard(reply, answer, "sv") == []
+    assert guard(reply.replace("1 400,00", "1 500,00"), answer, "sv")
+    assert number_shown(262.5, "Guthaben von 262,50 USD") and not number_shown(262.5, "26250 USD")
+
+
+def test_guard_requires_the_script_of_the_reply_language():
+    answer = build_answer("usage", ev("ADV-001"))
+    english = "Ad Credits are non-transferable and have no cash value [C26]."
+    assert guard(english, answer, "en") == []
+    assert guard(english, answer, "ja") and guard(english, answer, "ar")
+
+
+def test_currency_conversion_is_display_only():
+    conv = fx.convert(262.50, "USD", "JPY")
+    assert conv["currency"] == "JPY" and conv["decimals"] == 0 and conv["amount"] == round(conv["amount"])
+    assert fx.convert(100, "EUR", "EUR") is None
+    plain = answer_question("How much ad credit will I get?", "ADV-002", use_llm=False)
+    shown = answer_question("How much ad credit will I get?", "ADV-002", use_llm=False, display_currency="EUR")
+    assert plain["conversion"] is None and shown["conversion"]["currency"] == "EUR"
+    assert plain["result"] == shown["result"]               # the computed outcome is untouched
+    assert "EUR" in shown["text"] and "estimate" in shown["text"]
+
+
+def test_refusal_is_fixed_text_in_the_question_language():
+    out = answer_question("新加坡明天天气怎么样？", "ADV-001", use_llm=False)
+    assert out["refused"] and out["text"] == load_i18n("zh")["refusal"]
+
+
+def test_slovak_is_not_mistaken_for_czech():
+    assert disambiguate("cs", "Musím z tohto reklamného kreditu zaplatiť daň? Aká je sadzba?") == "sk"
+    assert disambiguate("cs", "Proč jsem nedostal reklamní kredit?") == "cs"
+    assert disambiguate("de", "Warum?") == "de"
