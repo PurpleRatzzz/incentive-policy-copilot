@@ -1,4 +1,4 @@
-# Incentive Policy Copilot
+# Incentive Policy Copilot [Demo]S(https://incentive-policy-copilot-9vltpmikfnnyuuxeek2u76.streamlit.app/)
 
 Answers "why wasn't I credited, how much will I get, and when?" for one advertiser, in the language the question is asked in (30 languages), and cites the exact policy clause behind every statement.
 
